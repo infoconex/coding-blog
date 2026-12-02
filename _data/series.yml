@@ -13,6 +13,11 @@
   status: "Active"
   introduction: "A series about turning AI-assisted development from isolated prompts into a repeatable engineering system with specifications, frameworks, durable evidence, and operating discipline."
 
+- title: "If We Knew Then What We Know Now"
+  slug: "if-we-knew-then-what-we-know-now"
+  status: "Active"
+  introduction: "A practical series exploring real-world security exploits, software defects, outages, and operational failures to identify our own exposure, improve engineering practices, and verify safeguards before similar incidents happen to us."
+
 - title: "SOLID Principles"
   slug: "solid-principles"
   status: "Complete"
