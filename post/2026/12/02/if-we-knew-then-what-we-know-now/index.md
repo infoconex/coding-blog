@@ -18,7 +18,10 @@ tags:
   - Incident Response
 series: "If We Knew Then What We Know Now"
 seriesOrder: 1
+image: /post/2026/12/02/if-we-knew-then-what-we-know-now/images/if-we-knew-then-what-we-know-now-banner.jpg
 ---
+
+![Illustration of a crystal ball revealing a major service outage in a busy incident response center, symbolizing lessons learned from real-world failures](images/if-we-knew-then-what-we-know-now-banner.jpg)
 
 *Learn from incidents elsewhere before similar failures affect us.*
 
