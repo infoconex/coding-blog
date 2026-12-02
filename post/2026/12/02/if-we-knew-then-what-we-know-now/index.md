@@ -6,7 +6,7 @@ date: "2026-12-02"
 updated: "2026-12-02"
 slug: "if-we-knew-then-what-we-know-now"
 author: "Jim Scott"
-published: false
+published: true
 featured: false
 permalink: "/post/2026/12/02/if-we-knew-then-what-we-know-now"
 description: "Learn from real-world technology failures, evaluate risks across teams and systems, determine which improvements are warranted, and verify safeguards."
