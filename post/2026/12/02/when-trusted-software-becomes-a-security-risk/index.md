@@ -16,7 +16,10 @@ tags:
   - Security
   - DevSecOps
   - Dependency Management
+image: /post/2026/12/02/when-trusted-software-becomes-a-security-risk/images/when-trusted-software-becomes-a-security-risk-banner.png
 ---
+
+![Illustrative software supply chain showing authorized and unauthorized packages moving through a registry, build pipeline and deployment, with credential exposure warnings](images/when-trusted-software-becomes-a-security-risk-banner.png)
 
 *Discovering a new software dependency is not the same as approving it for use.*
 
