@@ -6,7 +6,7 @@ date: "2026-12-02"
 updated: "2026-12-02"
 slug: "when-trusted-software-becomes-a-security-risk"
 author: "Jim Scott"
-published: false
+published: true
 featured: false
 permalink: "/post/2026/12/02/when-trusted-software-becomes-a-security-risk"
 description: "Learn from the Microsoft Agent Framework incident and reduce software supply chain risk with dependency approval, build isolation, and safe recovery."
