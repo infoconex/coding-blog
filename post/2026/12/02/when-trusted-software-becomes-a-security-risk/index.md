@@ -19,7 +19,7 @@ tags:
 image: /post/2026/12/02/when-trusted-software-becomes-a-security-risk/images/when-trusted-software-becomes-a-security-risk-banner.png
 ---
 
-![Illustrative software supply chain showing authorized and unauthorized packages moving through a registry, build pipeline and deployment, with credential exposure warnings](images/when-trusted-software-becomes-a-security-risk-banner.png)
+![Illustration of a PyPI package listing flagging unauthorized malicious Microsoft Agent Framework versions 1.26.1 and 1.26.2, alongside a checklist for dependency approval, isolation, release monitoring and safe incident response](images/when-trusted-software-becomes-a-security-risk-banner.png)
 
 *Discovering a new software dependency is not the same as approving it for use.*
 
