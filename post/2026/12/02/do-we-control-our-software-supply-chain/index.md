@@ -224,7 +224,7 @@ For example, Python's package installer, pip, documents the following capabiliti
 | `--isolated` | Ignores ordinary pip environment options and user configuration. | Global, site and special configuration-file settings can still apply; does not isolate execution or network access. |
 | `--uploaded-prior-to` | Filters candidates by upload date or age. | Depends on supported metadata and does not establish safety or approval. |
 
-These are documented capabilities, not a recommended combined configuration. The experiments discussed later used an older version of pip.
+These are documented capabilities, not a recommended combined configuration. Their applicability depends on the version, configuration and environment we use.
 
 Additional details are available in pip's [secure installation guide](https://pip.pypa.io/en/stable/topics/secure-installs/), [installation reference](https://pip.pypa.io/en/stable/cli/pip_install/), [general options](https://pip.pypa.io/en/stable/cli/pip/), [configuration guide](https://pip.pypa.io/en/stable/topics/configuration/), [requirements file format](https://pip.pypa.io/en/stable/reference/requirements-file-format/) and [caching guide](https://pip.pypa.io/en/stable/topics/caching/).
 
@@ -238,7 +238,7 @@ The presence of hashes does not establish that strict checking is active.
 
 Different distribution files may also require different expected hashes. Hash checking is not general verification of installed files; for locally built cached wheels, it can refer to the original source distribution.
 
-The upload-age option was introduced in pip 26.0, with day-based durations added in 26.1 and support for recorded lockfile upload times in 26.2. It was unavailable in the version used in our experiments.
+The upload-age option was introduced in pip 26.0, with day-based durations added in 26.1 and support for recorded lockfile upload times in 26.2.
 
 Requirements files can introduce additional options and sources, including through nested files. Global, site and special configuration-file settings can also influence behavior.
 
@@ -248,78 +248,38 @@ Application dependency settings also do not necessarily govern build-system depe
 
 ## How Do We Know Our Safeguards Work?
 
-Understanding what a tool is designed to do is useful. But what happens when we examine its actual behavior?
+Suppose we have established a process for approving third-party software, and the people responsible for our build pipeline believe it consumes only approved dependencies.
 
-The research for this article included controlled experiments using harmless synthetic Python packages to explore version restrictions, hash verification, alternative package sources and previously installed software.
+How do we know that is actually happening?
 
-### What the experiments demonstrated
+Returning to our automated dependency update example, consider what could happen under different circumstances.
 
-The experiments used Debian Linux 13.3, Python 3.13.5 and Debian-packaged pip 25.1.1 (25.1.1+dfsg-1).
-
-No pip 26.x version was tested. Changes involving hash-mode controls and index-response caching mean the observations cannot be assumed to carry over to the newer version described above.
-
-The principal experiments used fresh virtual environments, inert prebuilt packages and expected versions and SHA-256 hashes established before introducing test variations.
-
-The evaluated configuration combined pinned and hashed requirements, a designated local package directory, disabled index lookup, wheel-only candidate selection, disabled pip caching, isolated mode and suppressed configuration-file loading in a sanitized environment. Selected diagnostic runs varied inputs, settings or starting state.
-
-The results describe that combination and those fixtures, not the independent effectiveness of each option.
-
-| Experimental scenario | Observed outcome |
+| Scenario | What should we consider? |
 |---|---|
-| Install the complete approved dependency graph in a fresh environment. | Installation succeeded; selected installed file hashes matched expectations. |
-| Offer only a newer version while the older version remains pinned. | Installation failed because no matching distribution was found. |
-| Offer different package contents under the approved version and expected hash. | Hash verification rejected the package. |
-| Omit a required indirect dependency hash. | Installation was rejected. |
-| Deliberately vary the requirements input to introduce an additional source outside the intended restrictions. | Installation succeeded; acquired bytes matched the expected hash. |
-| Retain a package and its old requirements after simulated approval revocation. | Installation succeeded using the stale requirements. |
+| An approved package is being installed for the first time. | What evidence establishes that we obtained the software we approved? |
+| A newer, unapproved version becomes available. | Could any of our existing processes select or execute it? |
+| A package has the expected version but different contents. | Would our existing safeguards recognize the difference? |
+| An approved package introduces an indirect dependency. | Does our approval process also account for that dependency? |
+| The expected package version is already installed. | Does our tooling verify its contents or simply recognize that the version requirement is satisfied? |
+| A previously approved package is no longer approved. | Could our builds continue using installed or cached copies? |
+| The expected package is available from another source. | Does verifying its contents also establish that the source was authorized? |
+| An automated update changes dependency or build configuration. | Could those changes also affect the safeguards governing the update? |
 
-For recorded unsuccessful invocations, the audit found no newly observed fixture files or changes to the recorded distribution inventory. This was not a comprehensive filesystem or execution-side-effect audit.
+The answers will depend on the tools we use, how they are configured and the environments in which they operate.
 
-The additional-source experiment illustrates the difference between verifying expected bytes and establishing that the source was authorized.
+### What Evidence Do We Have?
 
-The stale-approval experiment illustrates the difference between having an approval record and enforcing its current status.
+Consider a build that completes successfully. Does that tell us which software was actually consumed, whether it was approved at the time, and whether our safeguards operated as we expected?
 
-Neither a general requirements-admission service nor a revocation service was enforced in these experiments.
+Similarly, if no unapproved software has been detected, does that demonstrate that our safeguards are effective, or have we simply not encountered a situation that challenges them?
 
-### Why the starting state matters
+I would explore these questions with the people responsible for the relevant engineering processes.
 
-One experiment produced a particularly interesting result.
+We may discover that our existing records provide sufficient evidence. We may also discover that our confidence is based on assumptions about how our tools and processes behave.
 
-A modified package was installed before applying the version and hash restrictions. It had the same version number as the approved package but contained different contents.
+Where evidence is missing, we can return to our earlier decision framework and determine whether further investigation or improvements are warranted.
 
-A subsequent attempt to install the approved package using its expected version and hash returned success because pip considered the requirement already satisfied.
-
-The measured module from the modified package retained its original hash.
-
-When the installation was repeated in a fresh environment, the approved package was installed and the selected module hash matched the expected value.
-
-Inspection of the upstream pip source for [25.1.1](https://github.com/pypa/pip/blob/25.1.1/src/pip/_internal/operations/prepare.py) and [26.3](https://github.com/pypa/pip/blob/26.3/src/pip/_internal/operations/prepare.py) also describes trusting already-satisfied installations without checking their hashes. That inspection is not a reproduction of the experiment using pip 26.3.
-
-In a separate experiment, an ordinary pip 25.1.1 installation against a local HTTP test service reused a previously downloaded package from its cache after a simulated revocation.
-
-The installer was not connected to a mandatory current-approval decision. This was an integration limitation, not a failure of a deployed revocation system or evidence about every cache configuration.
-
-These observations raise useful questions about the environments in which we develop and build software.
-
-What software was already present? What inputs were reused? Does a successful installation establish that the expected software was installed, or merely that the installer considered its requirements satisfied?
-
-### What evidence supports our confidence?
-
-Suppose the team responsible for our build pipeline believes it consumes only approved software.
-
-What records identify the dependencies actually used? What evidence supports acceptance of expected inputs and rejection of unexpected versions or changed bytes? Does that evidence cover indirect dependencies, alternative sources, caches and previously installed software?
-
-We would also want to understand who can change approval decisions, how outdated approvals and retained copies are handled, and what records connect the released artifact to its validation history and the evidence concerning its modification.
-
-These are questions about existing evidence, not a prescribed set of controls or acceptance tests.
-
-Evidence of a rejected installation is different from evidence that no installation was attempted. A successful build alone does not establish which dependencies were consumed.
-
-When evaluating available evidence, the relevant paths, identities, software versions, policy versions, expected outcomes and observed state help us understand what was actually demonstrated.
-
-If additional investigation is warranted, authorized disposable environments and harmless test software provide opportunities to examine specific behavior without introducing actual malicious packages into engineering systems.
-
-Our experiments illustrate how selected observations can challenge assumptions. They do not establish comprehensive protection, general isolation or effectiveness across an entire engineering organization.
+The objective is not to establish that every safeguard is perfect. It is to understand whether our safeguards adequately address the risks we have identified and whether we have sufficient evidence to support that conclusion.
 
 ## Start With One Application
 
@@ -345,16 +305,32 @@ We cannot change what happened elsewhere, but we can use what we have learned to
 
 **We do not need to experience a failure ourselves to learn from it.**
 
-## Research Methodology and Limitations
+## Sources and References
 
-AI tools assisted with evidence analysis, execution of synthetic experiments, simulated multidisciplinary review and three separately conducted AI reviews of an earlier draft. No independent qualified human expert review was obtained.
+### Incident Reports
 
-The installer outcomes were actual recorded executions. Approval and revocation decisions were predefined simulations under common administrative authority, not deployed enforcement.
+- [Microsoft — Microsoft Agent Framework Repository Update](https://devblogs.microsoft.com/agent-framework/microsoft-agent-framework-repository-update/)
+- [Wiz — Malicious Version of Microsoft's Agent Framework Published to PyPI](https://www.wiz.io/blog/malicious-version-of-microsofts-agent-framework-published-to-pypi)
+- [OSV — Python Security Advisory PYSEC-2026-4388](https://osv.dev/vulnerability/PYSEC-2026-4388)
 
-The test environment was accepted as a trust assumption. Local checksum comparisons identified unresolved mismatches in the Python interpreter and 26 library files. The bundled pip package matched its local checksum reference, but independent toolchain authenticity was not established.
+### Release Information
 
-The retained records include an interrupted repeat and an initial cache diagnostic that did not populate the cache. Subsequent recorded runs supplied the reported observations.
+- [PyPI — Microsoft Agent Framework 1.26.0 distribution files](https://pypi.org/project/agent-framework/1.26.0/#files)
+- [GitHub — Microsoft Agent Framework python-1.26.0 tag reference](https://api.github.com/repos/microsoft/agent-framework/git/ref/tags/python-1.26.0)
+- [GitHub — Microsoft Agent Framework python-1.26.0 release record](https://api.github.com/repos/microsoft/agent-framework/releases/tags/python-1.26.0)
 
-Selected outcomes, inventories and hashes were reconciled against privately retained execution records. No malicious Microsoft packages or production pipelines were used.
+The release-record observations are dated in the article; current records may differ.
 
-The article does not provide a publicly runnable experimental harness. Independent reproduction, newer-version behavior and comprehensive isolation were not established. Documented pip capabilities reflect version 26.3 documentation reviewed on December 2, 2026, rather than experimental results for that version.
+### Technical Documentation
+
+- [pip — Secure Installs](https://pip.pypa.io/en/stable/topics/secure-installs/)
+- [pip — Installation Reference](https://pip.pypa.io/en/stable/cli/pip_install/)
+- [pip — General Options](https://pip.pypa.io/en/stable/cli/pip/)
+- [pip — Configuration](https://pip.pypa.io/en/stable/topics/configuration/)
+- [pip — Requirements File Format](https://pip.pypa.io/en/stable/reference/requirements-file-format/)
+- [pip — Caching](https://pip.pypa.io/en/stable/topics/caching/)
+- [pip — Release History](https://pip.pypa.io/en/stable/news/)
+
+The discussion of pip capabilities refers to version 26.3 documentation reviewed on December 2, 2026.
+
+The scenarios presented in this article are illustrative. They are intended to help readers evaluate their own engineering environments, not to establish the effectiveness of a particular security configuration.
