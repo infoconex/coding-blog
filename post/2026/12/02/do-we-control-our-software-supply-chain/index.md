@@ -42,7 +42,7 @@ The affected package was a meta-package that brings together other libraries as 
 
 In its November 18 update, [Wiz](https://www.wiz.io/blog/malicious-version-of-microsofts-agent-framework-published-to-pypi) reported three distinct cases of successful data exfiltration within its observed sample. The full downstream impact remains unknown.
 
-I examined this incident in my article, [When Trusted Software Becomes a Security Risk: Lessons from Microsoft Agent Framework](https://github.com/infoconex/coding-blog/blob/main/post/2026/12/02/when-trusted-software-becomes-a-security-risk/index.md).
+I examined this incident in my article, [When Trusted Software Becomes a Security Risk: Lessons from Microsoft Agent Framework](/post/2026/12/02/when-trusted-software-becomes-a-security-risk).
 
 For this article, I want to explore a broader engineering question: how do we control the software entering our environments, and what evidence do we have that those controls work?
 
