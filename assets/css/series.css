@@ -23,3 +23,9 @@
 html[data-theme="technical-brutalism"] .series-entry,html[data-theme="technical-brutalism"] .series-directory__card{border-width:3px;border-radius:0}
 @media(max-width:900px){.series-directory{grid-template-columns:1fr 1fr}}
 @media(max-width:760px){.series-entry{grid-template-columns:1fr auto;gap:8px 16px;padding:22px 0}.series-entry__part{grid-column:1/-1}.series-entry p{font-size:14px}.series-directory{grid-template-columns:1fr;padding-top:28px}.series-directory__card{min-height:240px}}
+
+/* Independent collections group the introduction separately from their use cases. */
+.series-group-heading{margin:26px 0 12px;color:var(--accent);font:700 13px/1.4 var(--font-mono);letter-spacing:.08em;text-transform:uppercase}
+.series-entry--collection h3{margin:0 0 7px;font-family:var(--font-heading,var(--font-sans));font-size:clamp(24px,3vw,36px);font-weight:var(--heading-weight,800);line-height:1.05;letter-spacing:-.025em;text-transform:var(--heading-transform,none);transition:color .15s ease}
+.series-entry--collection:hover h3,.series-entry--collection:focus-visible h3{color:var(--accent)}
+.series-collection-note{color:var(--muted);margin:18px 0;line-height:1.55}

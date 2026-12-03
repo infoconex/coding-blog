@@ -15,6 +15,7 @@
 
 - title: "If We Knew Then What We Know Now"
   slug: "if-we-knew-then-what-we-know-now"
+  type: collection
   status: "Active"
   introduction: "A practical series using real-world technology incidents to evaluate our exposure across systems, infrastructure, processes, teams, and external services, determine whether improvements are warranted, and verify the safeguards we rely on."
 

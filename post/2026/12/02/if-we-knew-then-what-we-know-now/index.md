@@ -18,6 +18,7 @@ tags:
   - Incident Response
 series: "If We Knew Then What We Know Now"
 seriesOrder: 1
+seriesRole: introduction
 image: /post/2026/12/02/if-we-knew-then-what-we-know-now/images/if-we-knew-then-what-we-know-now-banner.jpg
 ---
 

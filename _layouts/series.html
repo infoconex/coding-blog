@@ -18,6 +18,40 @@ layout: default
   <p>{{ series_meta.introduction }}</p>
 </section>
 
+{% if series_meta.type == 'collection' %}
+  {% assign introductions = series_articles | where: "seriesRole", "introduction" %}
+  {% assign use_cases = series_articles | where_exp: "article", "article.seriesRole != 'introduction'" %}
+  <section class="shell series-list series-list--collection" aria-label="{{ series_meta.title }} articles">
+    {% if introductions.size > 0 %}
+      <h2 class="series-group-heading">About this series</h2>
+      {% for article in introductions %}
+        <a class="series-entry series-entry--collection" href="{{ article.url | relative_url }}">
+          <div class="series-entry__part">Introduction</div>
+          <div class="series-entry__body">
+            <h3>{{ article.title }}</h3>
+            <time datetime="{{ article.date | date_to_xmlschema }}">{{ article.date | date: "%B %-d, %Y" }}</time>
+            {% if article.description %}<p>{{ article.description }}</p>{% endif %}
+          </div>
+          <span class="series-entry__arrow" aria-hidden="true">↗</span>
+        </a>
+      {% endfor %}
+    {% endif %}
+    <h2 class="series-group-heading">Use cases</h2>
+    {% for article in use_cases %}
+      <a class="series-entry series-entry--collection" href="{{ article.url | relative_url }}">
+        <div class="series-entry__part">Use case</div>
+        <div class="series-entry__body">
+          <h3>{{ article.title }}</h3>
+          <time datetime="{{ article.date | date_to_xmlschema }}">{{ article.date | date: "%B %-d, %Y" }}</time>
+          {% if article.description %}<p>{{ article.description }}</p>{% endif %}
+        </div>
+        <span class="series-entry__arrow" aria-hidden="true">↗</span>
+      </a>
+    {% else %}
+      <p class="series-collection-note">Use cases will appear here as they are published.</p>
+    {% endfor %}
+  </section>
+{% else %}
 <section class="shell series-list" aria-label="{{ series_meta.title }} articles">
   {% for article in series_articles %}
     <a class="series-entry" href="{{ article.url | relative_url }}" aria-label="Part {{ article.seriesOrder | default: forloop.index }}: {{ article.title }}">
@@ -31,3 +65,4 @@ layout: default
     </a>
   {% endfor %}
 </section>
+{% endif %}

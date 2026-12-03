@@ -32,11 +32,13 @@ layout: default
 {% assign series_position = 0 %}
 {% assign series_meta = nil %}
 {% assign series_url = nil %}
+{% assign series_type = 'sequential' %}
 {% if page.series %}
   {% assign series_pages = all_articles | where: "series", page.series | sort: "seriesOrder" %}
   {% for item in site.data.series %}
     {% if item.title == page.series %}
       {% assign series_meta = item %}
+      {% assign series_type = item.type | default: 'sequential' %}
       {% capture series_url %}/series/{{ item.slug }}/{% endcapture %}
       {% break %}
     {% endif %}
@@ -113,7 +115,19 @@ layout: default
     </aside>
   {% endif %}
 
-  {% if page.series and series_pages.size > 1 %}
+  {% if page.series and series_type == 'collection' and series_url %}
+    <aside class="series-panel" aria-labelledby="series-heading">
+      <div class="series-panel__head">
+        <div>
+          <div class="eyebrow">{% if page.seriesRole == 'introduction' %}Series introduction{% else %}Series use case{% endif %}</div>
+          <h2 id="series-heading"><a href="{{ series_url | relative_url }}">{{ page.series }}</a></h2>
+        </div>
+        <div class="series-panel__position">
+          <a href="{{ series_url | relative_url }}">View series</a>
+        </div>
+      </div>
+    </aside>
+  {% elsif page.series and series_pages.size > 1 %}
     <aside class="series-panel" aria-labelledby="series-heading">
       <div class="series-panel__head">
         <div>
@@ -142,7 +156,19 @@ layout: default
     {{ content }}
   </div>
 
-  {% if page.series and series_pages.size > 1 %}
+  {% if page.series and series_type == 'collection' and series_url %}
+    <aside class="series-panel series-panel--footer" aria-labelledby="series-footer-heading">
+      <div class="series-panel__head">
+        <div>
+          <div class="eyebrow">Explore the series</div>
+          <h2 id="series-footer-heading"><a href="{{ series_url | relative_url }}">{{ page.series }}</a></h2>
+        </div>
+        <div class="series-panel__position">
+          <a href="{{ series_url | relative_url }}">View all use cases</a>
+        </div>
+      </div>
+    </aside>
+  {% elsif page.series and series_pages.size > 1 %}
     <aside class="series-panel series-panel--footer" aria-labelledby="series-footer-heading">
       <div class="series-panel__head">
         <div>
