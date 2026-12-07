@@ -39,3 +39,9 @@ Existing Axios and research icons retain their prior provenance. Brand marks rem
 - UK National Cyber Security Centre: https://www.ncsc.gov.uk/themes/custom/ennerdale/favicons/favicon-32x32.png — declared favicon; optimized 64×64 PNG, 2262 bytes, SHA-256 `b3ab02ee419d5bcb92470d67e9f8344eec738361ab2edcd9577ef5a4116b2b05`; Git blob `a17f444ac16d570ba4830cdd14a7b6ae4caa6825`. 
 
 - Australian Signals Directorate — cyber.gov.au: https://www.cyber.gov.au/favicon.ico — origin favicon; optimized 64×64 PNG, 1267 bytes, SHA-256 `8d7e5963cea7abfc22cb189be979a73ba7fb305c299710febf400b903456355f`; Git blob `8c769f4a4ad2a834eef2fc995ccce16dd5216412`. 
+
+- BleepingComputer: https://www.bleepstatic.com/favicon/bleeping.ico — publisher CDN favicon; optimized 64×64 PNG, 2043 bytes, SHA-256 `6029ffeb46c8edd38689b73b1e0928c064d29bd6fe2b5659163a88a67baf4358`; Git blob `a29b7733512eabb91b0e48e25e16b089c9a5e6d8`. 
+
+- Financial Times: https://images.ft.com/v3/image/raw/ftlogo-v1%3Aorigami?source=origami-docs&width=96&height=96&format=png&redirect-from-v2=true — publisher engineering site favicon; optimized 64×64 PNG, 2726 bytes, SHA-256 `fe849fcf758788d1f4d96d76b8bfe452d72e85126151eb25af4f26578b770190`; Git blob `4d9d5814cc283f88770dac7eeedb57d59adef058`. 
+
+- NSA: https://upload.wikimedia.org/wikipedia/commons/8/8d/Seal_of_the_U.S._National_Security_Agency.svg — NSA seal via Wikimedia Commons; optimized 64×64 PNG, 10710 bytes, SHA-256 `c1ee16c0ea2bb9e03129b8dea4b8dfed21f4a82b320527d79c586f86cbdc135f`; Git blob `f887ee1003ffc845a2e7c8d2c59130ccaea2f3a2`. Agency seal used for editorial identification only; not an indication of agency endorsement.
