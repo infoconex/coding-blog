@@ -45,3 +45,5 @@ Existing Axios and research icons retain their prior provenance. Brand marks rem
 - Financial Times: https://images.ft.com/v3/image/raw/ftlogo-v1%3Aorigami?source=origami-docs&width=96&height=96&format=png&redirect-from-v2=true — publisher engineering site favicon; optimized 64×64 PNG, 2726 bytes, SHA-256 `fe849fcf758788d1f4d96d76b8bfe452d72e85126151eb25af4f26578b770190`; Git blob `4d9d5814cc283f88770dac7eeedb57d59adef058`. 
 
 - NSA: https://upload.wikimedia.org/wikipedia/commons/8/8d/Seal_of_the_U.S._National_Security_Agency.svg — NSA seal via Wikimedia Commons; optimized 64×64 PNG, 10710 bytes, SHA-256 `c1ee16c0ea2bb9e03129b8dea4b8dfed21f4a82b320527d79c586f86cbdc135f`; Git blob `f887ee1003ffc845a2e7c8d2c59130ccaea2f3a2`. Agency seal used for editorial identification only; not an indication of agency endorsement.
+
+- Axios: https://www.axios.com/favicon.ico — official website favicon; optimized 64×64 PNG, 1180 bytes, SHA-256 `5b12903dced1a7ed6169712f2c6853c78b6be06a8844043166f01808a2f50afb`; Git blob `0e43e787c5f54d46c7199a0ba8548415b7583e59`. Replaces the prior monochrome SVG in both entries.
