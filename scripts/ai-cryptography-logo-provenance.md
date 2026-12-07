@@ -17,3 +17,5 @@ Logos identify article sources or organizations discussed; they do not indicate 
 - newyorktimes: https://github.com/simple-icons/simple-icons/blob/14.0.0/icons/newyorktimes.svg — Git blob `7cfc5f378afee51dd2735a37fa06c56691fb2941`
 
 Existing Axios and research icons retain their prior provenance. Brand marks remain subject to their owners' trademark policies.
+
+- Reuters: https://github.com/glincker/thesvg/blob/main/public/icons/reuters/default.svg — Git blob `4844d165fe826b91982592bd9dcfbde459faa125`. Orange circular symbol extracted unchanged from the 2024 wordmark, with square viewBox for timeline use. Reference: https://commons.wikimedia.org/wiki/File:Reuters_logo_2024.svg .
