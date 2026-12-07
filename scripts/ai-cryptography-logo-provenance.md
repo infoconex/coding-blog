@@ -23,3 +23,19 @@ Existing Axios and research icons retain their prior provenance. Brand marks rem
 - PKI Consortium: https://github.com/pkic/pkic.org/blob/308e2d7b2e3a4c3b061ec2b7e716ce6ba0047403/static/favicon.svg — Git blob `2484f1c22b04afb749428f5b383b33776091010f`. Official website favicon; removed automatic white-on-dark rule because the timeline uses a white logo tile.
 
 - CISA: https://github.com/cisagov/decider/blob/6290a80504561d21b641ba5bf69d1fe5c1ee0a21/app/static/cisa-logo.svg — Git blob `67a77be39d628f5fd0b3694b4dd1dbc656d77741`. Agency-published logo from official CISA repository.
+
+- Fortune: https://fortune.com/assets/favicon.ico — declared favicon; optimized 64×64 PNG, 1380 bytes, SHA-256 `f29f98591bf65daa3c50b93ab462c013020c22d41900a7223fde49a484ce1433`; Git blob `18975909ef797bbdc110d85ff657a70758ce0b83`. 
+
+- NIST: https://www.nist.gov/themes/custom/nist_www/favicon.ico — declared favicon; optimized 64×64 PNG, 1231 bytes, SHA-256 `17d61c326e7926dbccac4db10223f6966efa58fa7c17366fec0842480fe0a941`; Git blob `769ef5270e37c849ba7a46e3a7be65e779add4fb`. 
+
+- CTLogs.dev: https://ctlogs.dev/favicon.ico?v=tiles — declared favicon; optimized 64×64 PNG, 684 bytes, SHA-256 `fc54ef1de667f36313189ecc35d7882f31f1cededb487d96e37dbf032be12c4a`; Git blob `d4c12b15c4643eba3c26f4cd5fbf974bda3f7a68`. 
+
+- Schneier on Security: https://www.schneier.com/apple-touch-icon.png — origin favicon; optimized 64×64 PNG, 4465 bytes, SHA-256 `710704bd64d620cbe6a0a8af32e70f9bc71f1b2710b3aad88f716bde1e6fbd25`; Git blob `e76ca86871ca8ef188b5d67f2dafb4a760a7d847`. 
+
+- The Record: https://therecord.media/favicon-192.png — declared favicon; optimized 64×64 PNG, 2525 bytes, SHA-256 `6dc9e82ceac5e530dd0672e22858d31a6814d7af97e8d45a4e80f568f86fb6a7`; Git blob `8d0d9f693a3ab797b1835f2bf3744be913a02634`. 
+
+- White House — ONCD: https://www.whitehouse.gov/wp-content/images/favicon-196x196.png — declared favicon; optimized 64×64 PNG, 6396 bytes, SHA-256 `ea041704996e534eca420a09b01ba0ae192dccdae410279e85814047efea2c12`; Git blob `dc9e3cff9a8ab323b3fc68fe8849bee490a706a6`. Parent White House website favicon, not a dedicated ONCD seal.
+
+- UK National Cyber Security Centre: https://www.ncsc.gov.uk/themes/custom/ennerdale/favicons/favicon-32x32.png — declared favicon; optimized 64×64 PNG, 2262 bytes, SHA-256 `b3ab02ee419d5bcb92470d67e9f8344eec738361ab2edcd9577ef5a4116b2b05`; Git blob `a17f444ac16d570ba4830cdd14a7b6ae4caa6825`. 
+
+- Australian Signals Directorate — cyber.gov.au: https://www.cyber.gov.au/favicon.ico — origin favicon; optimized 64×64 PNG, 1267 bytes, SHA-256 `8d7e5963cea7abfc22cb189be979a73ba7fb305c299710febf400b903456355f`; Git blob `8c769f4a4ad2a834eef2fc995ccce16dd5216412`. 
