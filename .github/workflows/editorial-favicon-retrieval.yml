@@ -1,0 +1,92 @@
+name: Retrieve editorial favicon assets (temporary)
+on:
+  push:
+    branches: [editorial/favicon-retrieval]
+permissions: {}
+jobs:
+  retrieve:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Install image decoder
+        run: python -m pip install --disable-pip-version-check Pillow==11.3.0 CairoSVG==2.8.2
+      - name: Retrieve and validate public website favicons
+        run: |
+          python - <<'PY'
+          import base64, concurrent.futures, hashlib, io, json, re, urllib.request, urllib.parse
+          from html.parser import HTMLParser
+          from PIL import Image
+          import cairosvg
+          
+          SITES = {
+           "fortune":"https://fortune.com/",
+           "bleepingcomputer":"https://www.bleepingcomputer.com/",
+           "financialtimes":"https://www.ft.com/",
+           "nist":"https://www.nist.gov/",
+           "ctlogs":"https://ctlogs.dev/",
+           "schneier":"https://www.schneier.com/",
+           "therecord":"https://therecord.media/",
+           "nsa":"https://www.nsa.gov/",
+           "oncd":"https://www.whitehouse.gov/oncd/",
+           "ncsc":"https://www.ncsc.gov.uk/",
+           "asd":"https://www.cyber.gov.au/"
+          }
+          UA="Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/131.0.0.0 Safari/537.36"
+          class Icons(HTMLParser):
+           def __init__(self):
+            super().__init__(); self.icons=[]
+           def handle_starttag(self, tag, attrs):
+            a=dict(attrs)
+            if tag=="link" and a.get("href"):
+             rel=(a.get("rel") or "").lower().split()
+             if "icon" in rel or "apple-touch-icon" in rel:
+              sizes=[int(n) for n in re.findall(r"(\d+)x\d+",a.get("sizes",""))]
+              self.icons.append((100 if "icon" in rel else 50, max(sizes or [0]),a["href"]))
+          def get(url,limit):
+           if not url.startswith("https://"): raise ValueError("HTTPS required")
+           with urllib.request.urlopen(urllib.request.Request(url,headers={"User-Agent":UA,"Accept":"*/*"}),timeout=12) as r:
+            if not r.geturl().startswith("https://"): raise ValueError("HTTPS required")
+            data=r.read(limit+1)
+            if len(data)>limit: raise ValueError("too large")
+            return data,r.geturl()
+          def render(data):
+           if b"<svg" in data[:4096].lower():
+            if re.search(rb'<\s*(?:script|foreignObject|image|iframe)\b|(?:href|url)\s*[:=(]\s*["\x27]?(?:https?:|//|file:)|<!DOCTYPE|<!ENTITY',data,re.I): raise ValueError("unsafe SVG")
+            data=cairosvg.svg2png(bytestring=data,output_width=96,output_height=96,unsafe=False)
+           im=Image.open(io.BytesIO(data))
+           if im.format=="ICO" and hasattr(im,"ico"): im=im.ico.getimage(max(im.ico.sizes(),key=lambda x:x[0]*x[1]))
+           im=im.convert("RGBA")
+           if min(im.size)<16 or max(im.size)>4096: raise ValueError("bad dimensions")
+           im.thumbnail((64,64),Image.Resampling.LANCZOS)
+           if not im.getbbox() or len(im.getcolors(maxcolors=4097) or [0]*4097)<2: raise ValueError("blank")
+           canvas=Image.new("RGBA",(64,64))
+           canvas.alpha_composite(im,((64-im.width)//2,(64-im.height)//2))
+           out=io.BytesIO(); canvas.save(out,format="PNG",optimize=True)
+           return out.getvalue()
+          def one(item):
+           key,home=item
+           candidates=[]
+           try:
+            raw,final=get(home,3_000_000)
+            p=Icons(); p.feed(raw.decode("utf-8","replace"))
+            candidates.extend((urllib.parse.urljoin(final,x[2]),"declared favicon") for x in sorted(p.icons,reverse=True))
+           except Exception: pass
+           root=urllib.parse.urlsplit(home)
+           origin=root.scheme+"://"+root.netloc
+           candidates += [(origin+"/favicon.ico","origin favicon"),(origin+"/favicon.svg","origin favicon"),(origin+"/apple-touch-icon.png","origin favicon")]
+           # Google cache only if the direct site fails; check against default icon.
+           candidates.append(("https://www.google.com/s2/favicons?domain="+root.netloc+"&sz=64","Google favicon cache"))
+           errors=[]
+           for url,kind in dict.fromkeys(candidates):
+            try:
+             raw,final=get(url,700_000); data=render(raw)
+             if kind=="Google favicon cache":
+              default,_=get("https://www.google.com/s2/favicons?domain=nonexistent.invalid&sz=64",700_000)
+              if data==render(default): raise ValueError("default globe")
+             return {"key":key,"source":final,"method":kind,"sha256":hashlib.sha256(data).hexdigest(),"size":len(data),"png":base64.b64encode(data).decode()}
+            except Exception as e: errors.append(str(e)[:120])
+           return {"key":key,"error":errors[-3:]}
+          with concurrent.futures.ThreadPoolExecutor(max_workers=11) as pool:
+           for result in pool.map(one,SITES.items()):
+            print("ICON_RESULT:"+json.dumps(result,separators=(",",":")),flush=True)
+          PY
