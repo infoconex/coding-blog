@@ -16,8 +16,9 @@
 .cryptography-story .entry-heading h3 { grid-column: 1 / -1; min-width: 0; font-size: 1.15em; line-height: 1.3; margin: 0; overflow-wrap: anywhere; }
 .cryptography-story .entry p { margin: 8px 0; }
 .cryptography-story .date { font-family: var(--font-mono); font-size: .75em; font-weight: 700; color: var(--muted); }
-.cryptography-story .icon-group { grid-column: 1; display: inline-flex; align-items: center; gap: 4px; flex-wrap: wrap; max-width: 80px; }
-.post-content .cryptography-story img.source-icon { box-sizing: border-box; width: 36px; height: 36px; padding: 7px; display: block; flex: 0 0 auto; margin: 0; object-fit: contain; background: #edf2f6; border: 1px solid #c5d3df; border-radius: 6px; }
+.cryptography-story .icon-group { grid-column: 1; display: inline-flex; align-items: center; gap: 4px; flex-wrap: wrap; max-width: 150px; }
+.post-content .cryptography-story img.source-icon { box-sizing: border-box; width: 36px; height: 36px; padding: 4px; display: block; flex: 0 0 auto; margin: 0; object-fit: contain; background: #fff; border: 1px solid #d2dae3; border-radius: 6px; }
+.cryptography-story .source-badge { box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center; min-width: 36px; min-height: 36px; padding: 4px 6px; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); color: var(--text); font: 700 10px/1.1 var(--font-sans, system-ui, sans-serif); text-align: center; white-space: nowrap; }
 .cryptography-story .source, .cryptography-story .note { font-size: .88em; color: var(--muted); }
 .cryptography-story .source a { overflow-wrap: anywhere; }
 .cryptography-story .research-footer { border-top: 1px solid var(--line); margin-top: 32px; padding-top: 12px; }
@@ -25,8 +26,9 @@
   .cryptography-story .entry { padding-left: 12px; }
   .cryptography-story .entry::before { top: 15px; }
   .cryptography-story .entry-heading { gap: 6px 8px; }
-  .cryptography-story .icon-group { max-width: 68px; }
-  .post-content .cryptography-story img.source-icon { width: 30px; height: 30px; padding: 5px; }
+  .cryptography-story .icon-group { max-width: 132px; }
+  .cryptography-story .source-badge { min-width: 30px; min-height: 30px; padding: 3px 5px; font-size: 9px; }
+  .post-content .cryptography-story img.source-icon { width: 30px; height: 30px; padding: 3px; }
 }
 @media print {
   .cryptography-story .entry { break-inside: avoid; }
