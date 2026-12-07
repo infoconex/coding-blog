@@ -228,7 +228,7 @@ layout: default
     </section>
   {% endif %}
 
-  {% unless page.series %}
+  {% if page.isPost %}{% unless page.series %}
     {% if previous_page or next_page %}
       <nav class="post-navigation" aria-label="Article navigation">
         {% if previous_page %}
@@ -247,7 +247,7 @@ layout: default
         {% endif %}
       </nav>
     {% endif %}
-  {% endunless %}
+  {% endunless %}{% endif %}
 
   {% include comments.html %}
 </article>

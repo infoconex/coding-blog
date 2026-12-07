@@ -6,7 +6,7 @@ description: "Read practical articles on .NET, C#, software architecture, engine
 permalink: /writing/
 stylesheet: /assets/css/writing.css
 ---
-{% assign post_pages = site.pages | where_exp: "item", "item.path contains 'post/'" | sort: "date" | reverse %}
+{% assign post_pages = site.pages | where: "isPost", true | sort: "date" | reverse %}
 {% assign all_tags = "" | split: "" %}
 {% for post in post_pages %}
   {% if post.tags %}{% assign all_tags = all_tags | concat: post.tags %}{% endif %}

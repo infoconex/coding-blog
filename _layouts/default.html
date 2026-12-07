@@ -17,6 +17,7 @@
   {% if page.layout == 'post' %}<link rel="stylesheet" href="{{ '/assets/css/post-extras.css' | relative_url }}?v={{ asset_version }}">{% endif %}
   {% if page.stylesheet %}<link rel="stylesheet" href="{{ page.stylesheet | relative_url }}?v={{ asset_version }}">{% endif %}
   {% seo title=false %}
+  {% if page.editorialPreview %}<meta name="coding-editorial-preview" content="true">{% endif %}
   {% if page.profilePage %}
   {% comment %}The normal {% seo %} WebPage metadata remains intact; this additional node
   describes the author profile and is rendered only on the About page.{% endcomment %}

@@ -6,7 +6,7 @@ description: "Browse the coding blog's technical archive by year, including .NET
 permalink: /archive/
 stylesheet: /assets/css/archive.css
 ---
-{% assign post_pages = site.pages | where_exp: "item", "item.path contains 'post/'" | sort: "date" | reverse %}
+{% assign post_pages = site.pages | where: "isPost", true | sort: "date" | reverse %}
 {% assign newest = post_pages | first %}
 {% assign oldest = post_pages | last %}
 {% assign newest_year = newest.date | date: "%Y" %}

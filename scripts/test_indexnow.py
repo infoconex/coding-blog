@@ -31,6 +31,25 @@ class IndexNowExperimentExclusionTests(unittest.TestCase):
         self.assertFalse(site_wide)
         self.assertEqual(urls, set())
 
+    def test_editorial_preview_page_and_image_are_not_submitted(self):
+        folder = "post/2026/12/07/editorial-preview"
+        changes = [("A", [folder + "/index.md"]), ("A", [folder + "/images/banner.webp"])]
+        front = "---\npermalink: /" + folder + "\npublished: true\neditorialPreview: true\n---\n"
+        with patch.object(indexnow, "changed_paths", return_value=changes), \
+             patch.object(indexnow, "git_file", side_effect=lambda ref, path: front if ref == "new" else None):
+            urls, site_wide = indexnow.collect_changed_urls("https://coding.infoconex.com", "old", "new")
+        self.assertFalse(site_wide)
+        self.assertNotIn("https://coding.infoconex.com/" + folder, urls)
+
+    def test_release_of_editorial_preview_submits_article(self):
+        folder = "post/2026/12/07/editorial-preview"
+        front = "---\npermalink: /" + folder + "\npublished: true\n"
+        with patch.object(indexnow, "changed_paths", return_value=[("M", [folder + "/index.md"])]), \
+             patch.object(indexnow, "git_file", side_effect=lambda ref, path: front + ("editorialPreview: true\n" if ref == "old" else "editorialPreview: false\n") + "---\n"):
+            urls, site_wide = indexnow.collect_changed_urls("https://coding.infoconex.com", "old", "new")
+        self.assertFalse(site_wide)
+        self.assertIn("https://coding.infoconex.com/" + folder, urls)
+
     def test_excluded_url_prefix_is_path_scoped(self):
         self.assertTrue(indexnow.is_excluded_url("https://coding.infoconex.com/experiments"))
         self.assertTrue(indexnow.is_excluded_url("https://coding.infoconex.com/experiments/analytics/ga/"))

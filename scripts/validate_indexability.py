@@ -113,6 +113,7 @@ def audit_site(root: Path) -> tuple[int, int, list[Finding]]:
                 SITE_URL + "robots.txt")
 
     expected: dict[str, str] = {}
+    previews: dict[str, str] = {}
     for html in generated_pages(root):
         path = html.relative_to(root).as_posix()
         if path in EXCLUDED_HTML:
@@ -133,16 +134,27 @@ def audit_site(root: Path) -> tuple[int, int, list[Finding]]:
             add("CRAWL021", "ERROR", "indexable rendered page lacks exactly one canonical URL", path)
             continue
         url = page.canonicals[0]
-        if url in expected:
-            add("CRAWL022", "ERROR", f"multiple rendered pages share canonical {url!r} ({expected[url]})",
+        if url in expected or url in previews:
+            add("CRAWL022", "ERROR", f"multiple rendered pages share canonical {url!r} ({expected.get(url) or previews.get(url)})",
                 path, url)
-        expected[url] = path
+        if page.meta.get("coding-editorial-preview") == ["true"]:
+            previews[url] = path
+        else:
+            expected[url] = path
 
     listed = set(declared)
     for url, path in expected.items():
         if url not in listed:
             add("CRAWL023", "ERROR", "indexable generated page is missing from the sitemap", path, url)
-    for url in sorted(listed - set(expected)):
+    for url, path in previews.items():
+        if url in listed:
+            add("CRAWL026", "ERROR", "editorial preview must not appear in sitemap", path, url)
+        route = urlsplit(url).path.rstrip("/")
+        for surface in ("index.html", "writing/index.html", "archive/index.html", "series/index.html", "feed.xml", "search.json"):
+            output = root / surface
+            if output.is_file() and route in output.read_text(encoding="utf-8"):
+                add("CRAWL027", "ERROR", "editorial preview leaked into a public listing", surface, url)
+    for url in sorted(listed - set(expected) - set(previews)):
         add("CRAWL024", "ERROR", "sitemap URL has no corresponding indexable generated page",
             "sitemap.xml", url)
 

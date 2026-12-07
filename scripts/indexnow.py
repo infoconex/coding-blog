@@ -96,6 +96,8 @@ def parse_front_matter(text: str | None) -> dict[str, str]:
 
 
 def is_published(front_matter: dict[str, str]) -> bool:
+    if front_matter.get("editorialPreview", "false").strip().lower() in {"true", "yes", "1"}:
+        return False
     return front_matter.get("published", "true").strip().lower() not in {
         "false",
         "no",
@@ -186,9 +188,13 @@ def collect_changed_urls(site_url: str, base_sha: str, head_sha: str) -> tuple[s
             # For images or other files inside an article directory, submit the
             # owning article URL rather than the asset URL itself.
             if is_post_path and not repo_path.endswith((".md", ".html")):
-                page_path = inferred_page_path(repo_path, {})
-                if page_path:
-                    urls.add(absolute_url(site_url, page_path))
+                owner = str(PurePosixPath(*PurePosixPath(repo_path).parts[:5]) / "index.md")
+                current_url, current_published = url_for_version(site_url, head_sha, owner)
+                previous_url, previous_published = url_for_version(site_url, base_sha, owner)
+                if current_url and current_published:
+                    urls.add(current_url)
+                elif previous_url and previous_published:
+                    urls.add(previous_url)
                 continue
 
             current_url, current_published = url_for_version(site_url, head_sha, repo_path)

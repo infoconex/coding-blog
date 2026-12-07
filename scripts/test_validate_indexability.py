@@ -52,6 +52,21 @@ class CrawlabilityTests(unittest.TestCase):
     def test_valid_sitemap_matches_all_indexable_canons_and_skips_404_redirect(self):
         self.assertEqual(audit_site(self.root), (3, 3, []))
 
+    def test_unlisted_editorial_preview_remains_accessible_without_sitemap(self):
+        preview = SITE + "post/2026/12/07/editorial-preview"
+        self.write_html("post/2026/12/07/editorial-preview.html", preview,
+                        extra='<meta name="coding-editorial-preview" content="true">')
+        self.assertEqual(self.errors(), [])
+        self.write_sitemap([SITE, ABOUT, ARTICLE, preview])
+        self.assertTrue(any("CRAWL026" in x for x in self.errors()))
+
+    def test_editorial_preview_in_feed_blocks(self):
+        preview = SITE + "post/2026/12/07/editorial-preview"
+        self.write_html("post/2026/12/07/editorial-preview.html", preview,
+                        extra='<meta name="coding-editorial-preview" content="true">')
+        (self.root / "feed.xml").write_text(preview, encoding="utf-8")
+        self.assertTrue(any("CRAWL027" in x for x in self.errors()))
+
     def test_missing_article_from_sitemap_blocks(self):
         self.write_sitemap([SITE, ABOUT])
         self.assertTrue(any("CRAWL023" in x and ARTICLE in x for x in self.errors()))
