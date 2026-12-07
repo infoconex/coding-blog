@@ -19,9 +19,7 @@ jobs:
           import cairosvg
           
           SITES = {
-           "bleepingcomputer":"https://www.bleepingcomputer.com/",
-           "financialtimes":"https://www.ft.com/",
-           "nsa":"https://www.nsa.gov/"
+           "axios":"https://www.axios.com/"
           }
           UA="Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/131.0.0.0 Safari/537.36"
           class Icons(HTMLParser):
@@ -57,12 +55,7 @@ jobs:
            return out.getvalue()
           def one(item):
            key,home=item
-           alternates={
-            "bleepingcomputer":[("https://www.bleepstatic.com/favicon/bleeping.ico","publisher CDN favicon")],
-            "financialtimes":[("https://www.ft.com/__origami/service/image/v2/images/raw/ftlogo-v1%3Aorigami?source=origami-docs&width=96&height=96&format=png","publisher engineering site favicon"),("https://www.bizjournals.com/static/img/logos/financial-times/ft-logo.png","third-party publisher logo")],
-            "nsa":[("https://upload.wikimedia.org/wikipedia/commons/8/8d/Seal_of_the_U.S._National_Security_Agency.svg","NSA seal via Wikimedia Commons")]
-           }
-           candidates=alternates[key]
+           candidates=[]
            try:
             raw,final=get(home,3_000_000)
             p=Icons(); p.feed(raw.decode("utf-8","replace"))
