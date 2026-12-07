@@ -47,3 +47,5 @@ Existing Axios and research icons retain their prior provenance. Brand marks rem
 - NSA: https://upload.wikimedia.org/wikipedia/commons/8/8d/Seal_of_the_U.S._National_Security_Agency.svg — NSA seal via Wikimedia Commons; optimized 64×64 PNG, 10710 bytes, SHA-256 `c1ee16c0ea2bb9e03129b8dea4b8dfed21f4a82b320527d79c586f86cbdc135f`; Git blob `f887ee1003ffc845a2e7c8d2c59130ccaea2f3a2`. Agency seal used for editorial identification only; not an indication of agency endorsement.
 
 - Axios: https://www.axios.com/favicon.ico — official website favicon; optimized 64×64 PNG, 1180 bytes, SHA-256 `5b12903dced1a7ed6169712f2c6853c78b6be06a8844043166f01808a2f50afb`; Git blob `0e43e787c5f54d46c7199a0ba8548415b7583e59`. Replaces the prior monochrome SVG in both entries.
+
+- Axios sizing correction: cropped the transparent 16-pixel margins from the 64×64 PNG, preserving the original 32×32 artwork pixels; 1,089 bytes, SHA-256 `369370e6f85063dacb076d351d66de64f2483d2f14b682095ccdaa96a5d1d1b4`; Git blob `acd27754e0f698a4a5783723833ce43c6f886e9a`. No enlargement or alteration of the brand artwork.
