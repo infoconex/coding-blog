@@ -19,3 +19,7 @@ Logos identify article sources or organizations discussed; they do not indicate 
 Existing Axios and research icons retain their prior provenance. Brand marks remain subject to their owners' trademark policies.
 
 - Reuters: https://github.com/glincker/thesvg/blob/main/public/icons/reuters/default.svg — Git blob `4844d165fe826b91982592bd9dcfbde459faa125`. Orange circular symbol extracted unchanged from the 2024 wordmark, with square viewBox for timeline use. Reference: https://commons.wikimedia.org/wiki/File:Reuters_logo_2024.svg .
+
+- PKI Consortium: https://github.com/pkic/pkic.org/blob/308e2d7b2e3a4c3b061ec2b7e716ce6ba0047403/static/favicon.svg — Git blob `2484f1c22b04afb749428f5b383b33776091010f`. Official website favicon; removed automatic white-on-dark rule because the timeline uses a white logo tile.
+
+- CISA: https://github.com/cisagov/decider/blob/6290a80504561d21b641ba5bf69d1fe5c1ee0a21/app/static/cisa-logo.svg — Git blob `67a77be39d628f5fd0b3694b4dd1dbc656d77741`. Agency-published logo from official CISA repository.
