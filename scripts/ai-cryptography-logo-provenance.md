@@ -49,3 +49,5 @@ Existing Axios and research icons retain their prior provenance. Brand marks rem
 - Axios: https://www.axios.com/favicon.ico — official website favicon; optimized 64×64 PNG, 1180 bytes, SHA-256 `5b12903dced1a7ed6169712f2c6853c78b6be06a8844043166f01808a2f50afb`; Git blob `0e43e787c5f54d46c7199a0ba8548415b7583e59`. Replaces the prior monochrome SVG in both entries.
 
 - Axios sizing correction: cropped the transparent 16-pixel margins from the 64×64 PNG, preserving the original 32×32 artwork pixels; 1,089 bytes, SHA-256 `369370e6f85063dacb076d351d66de64f2483d2f14b682095ccdaa96a5d1d1b4`; Git blob `acd27754e0f698a4a5783723833ce43c6f886e9a`. No enlargement or alteration of the brand artwork.
+
+- Axios mark sizing: cropped the central 20×20 region of the original 32×32 publisher favicon, removing the surrounding circular frame and internal white margin, without redrawing or enlarging the source pixels. The blue/black mark measures approximately 17×15 pixels in the crop; 413 bytes; SHA-256 `55993ca17fe94da7d2fb05861078f84299f81d2c172c5a5cd7d47ccbc25bf178`; Git blob `bf4ba03bb47538f4ac146ec5666979c032647b2a`. New filename avoids cached smaller artwork.
