@@ -86,7 +86,9 @@ layout: default
 
 <article class="post-shell">
   <header class="post-header">
+    {% unless page.hideHeaderDates %}
     <p class="post-kicker">{{ page.date | date: "%B %-d, %Y" }}</p>
+    {% endunless %}
     <h1>{{ page.title }}</h1>
     {% if page.description %}<p class="post-description">{{ page.description }}</p>{% endif %}
     <div class="post-meta" aria-label="Article metadata">
@@ -97,7 +99,7 @@ layout: default
       {% assign visible_modified = page.seo.date_modified | default: page.last_modified_at %}
       {% assign published_day = page.date | date: "%Y-%m-%d" %}
       {% assign modified_day = visible_modified | date: "%Y-%m-%d" %}
-      {% if visible_modified and modified_day != published_day %}<span aria-hidden="true">·</span><span>Updated {{ visible_modified | date: "%B %-d, %Y" }}</span>{% endif %}
+      {% if page.hideHeaderDates != true and visible_modified and modified_day != published_day %}<span aria-hidden="true">·</span><span>Updated {{ visible_modified | date: "%B %-d, %Y" }}</span>{% endif %}
       {% if page.tags and page.tags.size > 0 %}
         <span aria-hidden="true">·</span>
         <span>{{ page.tags | join: " · " }}</span>
