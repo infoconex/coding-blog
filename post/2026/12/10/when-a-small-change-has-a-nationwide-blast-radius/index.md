@@ -20,6 +20,7 @@ tags:
 series: "If We Knew Then What We Know Now"
 seriesOrder: 3
 seriesRole: use-case
+sourceArticle: "/post/2026/11/16/when-a-network-problem-becomes-a-nationwide-ground-stop"
 image: /post/2026/12/10/when-a-small-change-has-a-nationwide-blast-radius/images/when-a-small-change-has-a-nationwide-blast-radius-banner.webp
 ---
 

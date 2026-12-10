@@ -21,6 +21,7 @@ tags:
 series: "If We Knew Then What We Know Now"
 seriesOrder: 2
 seriesRole: use-case
+sourceArticle: "/post/2026/12/02/when-trusted-software-becomes-a-security-risk"
 image: /post/2026/12/02/do-we-control-our-software-supply-chain/images/do-we-control-our-software-supply-chain-banner.jpg
 ---
 
