@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="422" viewBox="0 0 720 422" role="img" aria-labelledby="title desc">
+<title id="title">Bounded cells with remaining shared dependencies</title>
+<desc id="desc">Five cells of at most 20 tenants each have separate app, broker and database resources. A database fault in cell one is intended to remain within that cell, subject to verification. Shared routing, identity, configuration and infrastructure remain risks.</desc>
+<rect width="720" height="422" rx="12" fill="#ffffff"/>
+<g font-family="Arial, Helvetica, sans-serif" text-anchor="middle" fill="#25364a">
+<rect x="218" y="12" width="284" height="34" rx="7" fill="#f1f5f9" stroke="#8494a8"/>
+<text x="360" y="34" font-size="19" font-weight="700">100 tenants</text>
+<path d="M360 46 V59" stroke="#8494a8" stroke-width="2"/>
+<rect x="158" y="60" width="404" height="48" rx="7" fill="#f1f5f9" stroke="#8494a8"/>
+<text x="360" y="80" font-size="18" font-weight="700">Shared router</text><text x="360" y="98" font-size="15">Stable tenant assignment · residual risk</text>
+<g fill="none" stroke="#8494a8" stroke-width="2"><path d="M360 108 V124 H126 V139 M360 124 H594 V139 M360 124 V139"/><path d="M121 132 L126 139 L131 132 M355 132 L360 139 L365 132 M589 132 L594 139 L599 132"/></g>
+<g stroke-width="1.6" stroke-dasharray="6 4"><rect x="18" y="142" width="216" height="172" rx="9" fill="#fff8f6" stroke="#a63c31"/><rect x="252" y="142" width="216" height="172" rx="9" fill="#f2faf5" stroke="#24734b"/><rect x="486" y="142" width="216" height="172" rx="9" fill="#f2faf5" stroke="#24734b"/></g>
+<g font-size="19" font-weight="700"><text x="126" y="163">Cell 1</text><text x="360" y="163">Cell 2</text><text x="594" y="163">Cells 3–5</text></g>
+<g font-size="15"><text x="126" y="181">Up to 20 tenants</text><text x="360" y="181">Up to 20 tenants</text><text x="594" y="181">Up to 20 per cell</text></g>
+<g fill="#f1f5f9" stroke="#8494a8"><rect x="30" y="190" width="192" height="34" rx="5"/><rect x="264" y="190" width="192" height="34" rx="5"/><rect x="498" y="190" width="192" height="34" rx="5"/></g>
+<g font-size="16" font-weight="700"><text x="126" y="212">App replicas + limits</text><text x="360" y="212">App replicas + limits</text><text x="594" y="212">Apps + limits per cell</text></g>
+<g stroke="#8494a8" stroke-width="1.8" fill="none"><path d="M126 224 V234 H76 V244 M126 234 H176 V244 M360 224 V234 H310 V244 M360 234 H410 V244 M594 224 V234 H544 V244 M594 234 H644 V244"/></g>
+<g stroke-width="1.4"><rect x="30" y="244" width="92" height="39" rx="5" fill="#fff0ed" stroke="#a63c31"/><rect x="130" y="244" width="92" height="39" rx="5" fill="#ffffff" stroke="#8494a8"/><rect x="264" y="244" width="92" height="39" rx="5" fill="#ffffff" stroke="#24734b"/><rect x="364" y="244" width="92" height="39" rx="5" fill="#ffffff" stroke="#8494a8"/><rect x="498" y="244" width="92" height="39" rx="5" fill="#ffffff" stroke="#24734b"/><rect x="598" y="244" width="92" height="39" rx="5" fill="#ffffff" stroke="#8494a8"/></g>
+<g font-size="15" font-weight="700"><text x="76" y="268" fill="#a63c31">Database</text><text x="176" y="268">Broker</text><text x="310" y="268">Database</text><text x="410" y="268">Broker</text><text x="544" y="260">DB</text><text x="544" y="276" font-size="12">per cell</text><text x="644" y="260">Broker</text><text x="644" y="276" font-size="12">per cell</text></g>
+<g font-size="16" font-weight="700"><text x="126" y="303" fill="#a63c31">Impaired</text><text x="360" y="303" fill="#24734b">Target: healthy</text><text x="594" y="303" fill="#24734b">Target: healthy</text></g>
+<g stroke="#8494a8" stroke-dasharray="4 4" fill="none"><path d="M126 314 V332 M360 314 V332 M594 314 V332"/></g>
+<rect x="18" y="333" width="684" height="45" rx="7" fill="#f1f5f9" stroke="#8494a8"/>
+<text x="360" y="351" font-size="16" font-weight="700">Remaining shared dependencies</text><text x="360" y="370" font-size="15">Identity · configuration · underlying infrastructure</text>
+<text x="360" y="405" font-size="19" font-weight="700">Containment target: one cell (up to 20 tenants)</text>
+</g></svg>

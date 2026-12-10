@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="376" viewBox="0 0 720 376" role="img" aria-labelledby="title desc">
+<title id="title">Apparent tenant isolation</title>
+<desc id="desc">Separate tenant application replicas share a database and broker. Expensive queries and retries from one updated tenant can constrain the database and expose all 100 tenants.</desc>
+<rect width="720" height="376" rx="12" fill="#ffffff"/>
+<g font-family="Arial, Helvetica, sans-serif" text-anchor="middle" fill="#25364a">
+<g stroke-width="1.6">
+<rect x="18" y="16" width="216" height="54" rx="8" fill="#fff0ed" stroke="#a63c31"/>
+<rect x="252" y="16" width="216" height="54" rx="8" fill="#f1f5f9" stroke="#8494a8"/>
+<rect x="486" y="16" width="216" height="54" rx="8" fill="#f1f5f9" stroke="#8494a8"/>
+</g>
+<g font-size="20" font-weight="700"><text x="126" y="40">Tenant A</text><text x="360" y="40">Tenant B</text><text x="594" y="40">Other 98 tenants</text></g>
+<g font-size="16"><text x="126" y="59" fill="#a63c31">Updated</text><text x="360" y="59">Unchanged</text><text x="594" y="59">Unchanged</text></g>
+<g fill="none" stroke="#8494a8" stroke-width="2"><path d="M126 70 V92 M360 70 V92 M594 70 V92"/><path d="M121 85 L126 92 L131 85 M355 85 L360 92 L365 85 M589 85 L594 92 L599 85"/></g>
+<g stroke-width="1.6"><rect x="18" y="94" width="216" height="60" rx="8" fill="#fff0ed" stroke="#a63c31"/><rect x="252" y="94" width="216" height="60" rx="8" fill="#f1f5f9" stroke="#8494a8"/><rect x="486" y="94" width="216" height="60" rx="8" fill="#f1f5f9" stroke="#8494a8"/></g>
+<g font-size="17" font-weight="700"><text x="126" y="117">Dedicated app replicas</text><text x="360" y="117">Dedicated app replicas</text><text x="594" y="117">Replicas per tenant</text></g>
+<g font-size="15"><text x="126" y="137">Separate connection pool</text><text x="360" y="137">Separate connection pool</text><text x="594" y="137">Separate connection pools</text></g>
+<g fill="none" stroke="#8494a8" stroke-width="2"><path d="M360 154 V207 M594 154 V207"/><path d="M355 200 L360 207 L365 200 M589 200 L594 207 L599 200"/></g>
+<path d="M126 154 V207 M121 200 L126 207 L131 200" fill="none" stroke="#a63c31" stroke-width="3"/>
+<rect x="141" y="164" width="205" height="24" rx="4" fill="#fff0ed"/>
+<text x="243.5" y="181" font-size="15" font-weight="700" fill="#a63c31">Expensive queries + retries</text>
+<rect x="18" y="210" width="684" height="106" rx="8" fill="#f8fafc" stroke="#8494a8" stroke-width="1.6"/>
+<text x="360" y="232" font-size="19" font-weight="700">Shared downstream dependencies</text>
+<rect x="32" y="244" width="322" height="58" rx="7" fill="#fff0ed" stroke="#a63c31" stroke-width="1.6"/>
+<rect x="366" y="244" width="322" height="58" rx="7" fill="#f1f5f9" stroke="#8494a8" stroke-width="1.6"/>
+<g font-size="18" font-weight="700"><text x="193" y="267" fill="#a63c31">Shared database</text><text x="527" y="267">Shared broker</text></g>
+<g font-size="15"><text x="193" y="287" fill="#a63c31">Constrained resources</text><text x="527" y="287">Common dependency</text></g>
+<rect x="18" y="330" width="684" height="34" rx="7" fill="#fff0ed" stroke="#a63c31"/>
+<text x="360" y="352" font-size="19" font-weight="700" fill="#a63c31">All 100 tenants potentially exposed</text>
+</g></svg>

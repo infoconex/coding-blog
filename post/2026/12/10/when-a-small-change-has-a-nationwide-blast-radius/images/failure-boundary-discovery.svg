@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="358" viewBox="0 0 720 358" role="img" aria-labelledby="title desc">
+<title id="title">Discover and verify failure boundaries</title>
+<desc id="desc">Identify critical flows, trace dependencies, examine failure modes, compare potential exposure to acceptable impact, select improvements, and verify with evidence.</desc>
+<rect width="720" height="358" rx="12" fill="#ffffff"/>
+<g font-family="Arial, Helvetica, sans-serif" fill="#25364a" text-anchor="middle">
+<g fill="#f1f5f9" stroke="#8494a8" stroke-width="1.5">
+<rect x="20" y="16" width="214" height="86" rx="8"/><rect x="253" y="16" width="214" height="86" rx="8"/><rect x="486" y="16" width="214" height="86" rx="8"/>
+<rect x="486" y="140" width="214" height="86" rx="8"/><rect x="253" y="140" width="214" height="86" rx="8"/><rect x="20" y="140" width="214" height="86" rx="8"/>
+</g>
+<g font-size="18" font-weight="700">
+<text x="127" y="43">1. Critical flows</text><text x="360" y="43">2. Dependencies</text><text x="593" y="43">3. Failure modes</text>
+<text x="593" y="167">4. Compare impact</text><text x="360" y="167">5. Select safeguards</text><text x="127" y="167">6. Verify boundaries</text>
+</g>
+<g font-size="15">
+<text x="127" y="66">Business capabilities</text><text x="127" y="84">and criticality</text>
+<text x="360" y="66">Trace execution and</text><text x="360" y="84">shared resources</text>
+<text x="593" y="66">Apply FMA and</text><text x="593" y="84">AWS SEEMS</text>
+<text x="593" y="190">Potential exposure vs.</text><text x="593" y="208">business tolerance</text>
+<text x="360" y="190">Retain, improve or</text><text x="360" y="208">gather evidence</text>
+<text x="127" y="190">Measure unaffected</text><text x="127" y="208">flows and integrity</text>
+</g>
+<g fill="none" stroke="#64748b" stroke-width="2">
+<path d="M234 59 H251 M245 54 L251 59 L245 64 M467 59 H484 M478 54 L484 59 L478 64 M593 102 V138 M588 131 L593 138 L598 131 M486 183 H469 M475 178 L469 183 L475 188 M253 183 H236 M242 178 L236 183 L242 188"/>
+<path d="M127 226 V258 H593 V228" stroke-dasharray="5 4"/><path d="M588 235 L593 228 L598 235"/>
+</g>
+<rect x="20" y="279" width="680" height="46" rx="7" fill="#f1f5f9" stroke="#8494a8"/>
+<text x="360" y="299" font-size="17" font-weight="700">Revisit as evidence and architecture change</text>
+<text x="360" y="316" font-size="14">An assessment is not proof until the boundary is demonstrated.</text>
+<text x="360" y="344" font-size="13">Based on Microsoft flow/FMA guidance and AWS resilience analysis.</text>
+</g></svg>
