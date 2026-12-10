@@ -36,7 +36,7 @@
 
 /* Temporary daily timeline layout preview only. */
 .cryptography-story .timeline-day { margin: 1.5rem 0 0; }
-.cryptography-story .day-heading { margin: 0 0 1rem; padding: .65rem 0 .55rem; border-bottom: 2px solid var(--accent); font-size: 1.25em; line-height: 1.3; scroll-margin-top: 6rem; }
+.cryptography-story .day-heading { margin: 0 0 1rem; padding: .65rem 0 .55rem; border-bottom: none; font-size: 1.25em; line-height: 1.3; scroll-margin-top: 6rem; }
 .cryptography-story .timeline-day .entry-heading { align-items: start; grid-template-columns: max-content minmax(0, 1fr); }
 .cryptography-story .timeline-day .entry-heading .icon-group { grid-row: 1; align-self: start; }
 .cryptography-story .timeline-day .entry-heading h4 { grid-column: 2; grid-row: 1; align-self: center; min-width: 0; font-size: 1.15em; line-height: 1.3; margin: 0; overflow-wrap: anywhere; }
