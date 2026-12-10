@@ -38,6 +38,27 @@ layout: default
     {% endif %}
     <h2 class="series-group-heading">Use cases</h2>
     {% for article in use_cases %}
+      {% assign originating_article = nil %}
+      {% if article.sourceArticle %}
+        {% assign originating_article = all_articles | where: "url", article.sourceArticle | first %}
+      {% endif %}
+      {% if originating_article and originating_article.published != false and originating_article.url != article.url %}
+      <article class="series-entry series-entry--collection series-entry--origin">
+        <div class="series-entry__part">Use case</div>
+        <div class="series-entry__body">
+          <div class="series-entry__origin">
+            <div class="series-entry__origin-label">Based on</div>
+            <a href="{{ originating_article.url | relative_url }}">{{ originating_article.title | escape }}</a>
+          </div>
+          <a class="series-entry__main" href="{{ article.url | relative_url }}">
+            <h3>{{ article.title }}</h3>
+            <time datetime="{{ article.date | date_to_xmlschema }}">{{ article.date | date: "%B %-d, %Y" }}</time>
+            {% if article.description %}<p>{{ article.description }}</p>{% endif %}
+            <span class="series-entry__arrow" aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </article>
+      {% else %}
       <a class="series-entry series-entry--collection" href="{{ article.url | relative_url }}">
         <div class="series-entry__part">Use case</div>
         <div class="series-entry__body">
@@ -47,6 +68,7 @@ layout: default
         </div>
         <span class="series-entry__arrow" aria-hidden="true">↗</span>
       </a>
+      {% endif %}
     {% else %}
       <p class="series-collection-note">Use cases will appear here as they are published.</p>
     {% endfor %}
