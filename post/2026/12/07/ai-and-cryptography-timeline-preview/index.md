@@ -37,7 +37,7 @@ researchRevision: "916231c184711627b9cc2a1be73b5b5121ac8585"
 <section id="recent"><h2>Recent developments</h2>
 <nav aria-label="Jump to timeline date"><p><strong>Jump to December:</strong> <a href="#december-9">9</a> · <a href="#december-8">8</a> · <a href="#december-7">7</a> · <a href="#december-6">6</a> · <a href="#december-5">5</a> · <a href="#december-4">4</a> · <a href="#december-3">3</a> · <a href="#december-2">2</a></p></nav>
 <section class="timeline-day" aria-labelledby="december-9">
-<h3 class="day-heading" id="december-9">December 9, 2026</h3>
+<h3 class="day-heading" id="december-9"><span class="calendar-tile" aria-hidden="true"><span class="calendar-month" data-label="DEC"></span><span class="calendar-day" data-label="09"></span></span><span class="calendar-date" data-weekday="Wednesday"><time datetime="2026-12-09">December 9, 2026</time></span></h3>
 <article class="entry" id="blockchain-industry-commitment"><div class="entry-heading"><span class="icon-group" aria-hidden="true"><img class="source-icon brand" src="/assets/images/ai-cryptography/icons/blockchain-association.svg" alt="Blockchain Association" width="36" height="36" decoding="async"></span><div><h4>Blockchain Association and 83 organizations commit to post-quantum security</h4></div></div>
 <p>The Blockchain Association and 83 digital asset organizations, including PayPal, Block, Coinbase, Ripple and Fireblocks, signed a joint letter pledging collaborative research, adoption of relevant NIST standards and publication of their post-quantum migration roadmaps.</p>
 <p><strong>Why it matters:</strong> Payment systems, transaction signatures, wallets and custody services depend on cryptographic infrastructure across multiple suppliers. The commitment gives customers a basis for asking for concrete migration plans; it is voluntary, with no common deadline or evidence of completed migration.</p>
@@ -55,7 +55,7 @@ researchRevision: "916231c184711627b9cc2a1be73b5b5121ac8585"
 </article>
 </section>
 <section class="timeline-day" aria-labelledby="december-8">
-<h3 class="day-heading" id="december-8">December 8, 2026</h3>
+<h3 class="day-heading" id="december-8"><span class="calendar-tile" aria-hidden="true"><span class="calendar-month" data-label="DEC"></span><span class="calendar-day" data-label="08"></span></span><span class="calendar-date" data-weekday="Tuesday"><time datetime="2026-12-08">December 8, 2026</time></span></h3>
 <article class="entry" id="ethereum-consensys-migration"><div class="entry-heading"><span class="icon-group" aria-hidden="true"><img class="source-icon brand" src="/assets/images/ai-cryptography/icons/ethereum.png" alt="Ethereum" width="36" height="36" decoding="async"><img class="source-icon brand" src="/assets/images/ai-cryptography/icons/consensys.png" alt="Consensys" width="36" height="36" decoding="async"></span><div><h4>Ethereum and Consensys reprioritize public and enterprise blockchain security</h4><div class="date">Consensys announcement December 7</div></div></div>
 <p>The Ethereum Foundation has made post-quantum and post-AI security its top priority, ahead of other roadmap work. It favors a Q1 2027 mainnet release of Hegotá to improve execution-layer security, including transaction authentication. Consensus-layer protection is still being investigated. The foundation reports development networks hegota-devnet-0, Daisugi and pq-devnet-1 to test features and interoperability.</p>
 <p>Consensys separately committed to post-quantum readiness for enterprise Besu networks using QBFT consensus. Account-signature improvements are expected to carry over through the Bogotá milestone, but QBFT validator and consensus changes require their own design and migration plan.</p>
@@ -80,7 +80,7 @@ researchRevision: "916231c184711627b9cc2a1be73b5b5121ac8585"
 </article>
 </section>
 <section class="timeline-day" aria-labelledby="december-7">
-<h3 class="day-heading" id="december-7">December 7, 2026</h3>
+<h3 class="day-heading" id="december-7"><span class="calendar-tile" aria-hidden="true"><span class="calendar-month" data-label="DEC"></span><span class="calendar-day" data-label="07"></span></span><span class="calendar-date" data-weekday="Monday"><time datetime="2026-12-07">December 7, 2026</time></span></h3>
 <article class="entry" id="gts-certificate-lifetimes"><div class="entry-heading"><span class="icon-group" aria-hidden="true"><img class="source-icon brand" src="/assets/images/ai-cryptography/icons/google.svg" alt="Google" width="36" height="36" decoding="async"></span><div><h4>Google Trust Services plans to shorten affected ECDSA certificate lifetimes to 60 days</h4></div></div>
 <p>GTS announced that before December 12 it plans to reduce both default and maximum validity from 90 to 60 days for ECDSA certificates issued by its P-256 intermediate CAs. ACME orders explicitly requesting longer validity will be rejected; RSA certificate lifetimes are unchanged. The announcement applies to new issuance, including renewals, and does not state that existing certificates’ expiration dates will be shortened retroactively.</p>
 <p><strong>Why it matters:</strong> Check renewal automation against each certificate’s actual expiration date rather than a fixed 90-day schedule. Use ACME Renewal Information (ARI) where supported, and adjust explicit validity requests. This change is distinct from GTS’s <a href="#gts-ca-revocation">separate intermediate CA revocation plan</a> and does not guarantee that an affected certificate remains trusted until its printed expiry.</p>
@@ -103,7 +103,7 @@ researchRevision: "916231c184711627b9cc2a1be73b5b5121ac8585"
 </article>
 </section>
 <section class="timeline-day" aria-labelledby="december-6">
-<h3 class="day-heading" id="december-6">December 6, 2026</h3>
+<h3 class="day-heading" id="december-6"><span class="calendar-tile" aria-hidden="true"><span class="calendar-month" data-label="DEC"></span><span class="calendar-day" data-label="06"></span></span><span class="calendar-date" data-weekday="Sunday"><time datetime="2026-12-06">December 6, 2026</time></span></h3>
 <article class="entry"><div class="entry-heading"><span class="icon-group" aria-hidden="true"><img class="source-icon brand" src="/assets/images/ai-cryptography/icons/axios-mark.png" alt="Axios" width="36" height="36" decoding="async"><img class="source-icon brand" src="/assets/images/ai-cryptography/icons/reuters.svg" alt="Reuters" width="36" height="36" decoding="async"></span><div><h4>US officials reportedly consider restrictions on AI-assisted cryptography research</h4></div></div>
 <p>Axios describes private consultations with three AI laboratories and requests to pause some cryptographic research. Reuters reports that officials are considering longer-term restrictions, including possible security-clearance requirements and limits on commercial AI-assisted discovery. The scope, enforcement authority and status of these proposals remain uncertain; no formal directive has been publicly confirmed.</p>
 <p><strong>Why it matters:</strong> The proposals could affect how security researchers and AI developers investigate and disclose vulnerabilities. Reuters adds possible policy mechanisms to Axios's account of consultations; their sources may overlap. The NSA's December 8 response provides additional context, while Anthropic's subsequent usage policy is a separate commercial restriction.</p>
@@ -116,7 +116,7 @@ researchRevision: "916231c184711627b9cc2a1be73b5b5121ac8585"
 </article>
 </section>
 <section class="timeline-day" aria-labelledby="december-5">
-<h3 class="day-heading" id="december-5">December 5, 2026</h3>
+<h3 class="day-heading" id="december-5"><span class="calendar-tile" aria-hidden="true"><span class="calendar-month" data-label="DEC"></span><span class="calendar-day" data-label="05"></span></span><span class="calendar-date" data-weekday="Saturday"><time datetime="2026-12-05">December 5, 2026</time></span></h3>
 <article class="entry"><div class="entry-heading"><span class="icon-group" aria-hidden="true"><img class="source-icon brand" src="/assets/images/ai-cryptography/icons/openai.svg" alt="OpenAI" width="36" height="36" decoding="async"><img class="source-icon brand" src="/assets/images/ai-cryptography/icons/anthropic.svg" alt="Anthropic" width="36" height="36" decoding="async"></span><div><h4>OpenAI and Anthropic confirm what prompted the NSA warning</h4></div></div>
 <p>The laboratories say researchers testing unreleased models separately discovered mathematical weaknesses in existing internet cryptography and informed the US government. They distinguish those discoveries from Anthropic's published lattice work and assess that NIST's post-quantum standards are unaffected and the public faces no immediate threat. Both plan to accelerate their own migrations into the first half of 2027, with critical systems earlier, while restricting access to sensitive findings.</p>
 <p><strong>Why it matters:</strong> This resolves an important question about the origin of the December 2 warning. It separates the unpublished discoveries from public research and identifies concrete migration commitments by the companies involved. Their joint assessment is not independent technical validation.</p>
@@ -124,7 +124,7 @@ researchRevision: "916231c184711627b9cc2a1be73b5b5121ac8585"
 </article>
 </section>
 <section class="timeline-day" aria-labelledby="december-4">
-<h3 class="day-heading" id="december-4">December 4, 2026</h3>
+<h3 class="day-heading" id="december-4"><span class="calendar-tile" aria-hidden="true"><span class="calendar-month" data-label="DEC"></span><span class="calendar-day" data-label="04"></span></span><span class="calendar-date" data-weekday="Friday"><time datetime="2026-12-04">December 4, 2026</time></span></h3>
 <article class="entry"><div class="entry-heading"><span class="icon-group" aria-hidden="true"><img class="source-icon brand" src="/assets/images/ai-cryptography/icons/cloudsecurityalliance.png" alt="Cloud Security Alliance" width="36" height="36" decoding="async"></span><div><h4>Cloud Security Alliance urges organizations to begin migration planning within 30 days</h4></div></div>
 <p>A joint cybersecurity industry statement published by the Cloud Security Alliance recommends starting with one critical service within 30 days: inventory cryptographic dependencies, assign ownership, assess supplier readiness and plan a standards-based migration test with recovery options. It calls on providers to communicate available capabilities and migration schedules.</p>
 <p><strong>Why it matters:</strong> Engineering teams can begin preparation without waiting for every post-quantum product or standard. The statement offers a practical starting point rather than requiring immediate organization-wide migration; its recommendations are voluntary.</p>
@@ -152,7 +152,7 @@ researchRevision: "916231c184711627b9cc2a1be73b5b5121ac8585"
 </article>
 </section>
 <section class="timeline-day" aria-labelledby="december-3">
-<h3 class="day-heading" id="december-3">December 3, 2026</h3>
+<h3 class="day-heading" id="december-3"><span class="calendar-tile" aria-hidden="true"><span class="calendar-month" data-label="DEC"></span><span class="calendar-day" data-label="03"></span></span><span class="calendar-date" data-weekday="Thursday"><time datetime="2026-12-03">December 3, 2026</time></span></h3>
 <article class="entry"><div class="entry-heading"><span class="icon-group" aria-hidden="true"><span class="source-badge">NYDFS</span></span><div><h4>New York financial regulator links post-quantum readiness to existing cybersecurity obligations</h4><div class="date">Legal analysis published December 7</div></div></div>
 <p>According to a December 7 analysis by law firm Sidley Austin, the New York Department of Financial Services issued December 3 guidance encouraging regulated financial organizations to address post-quantum readiness through existing cybersecurity risk assessments, asset inventories and third-party risk management. The analysis says the guidance neither changes the existing regulation nor establishes a new migration deadline.</p>
 <p><strong>Why it matters:</strong> Post-quantum readiness is receiving attention from regulators overseeing commercial organizations, not only national security agencies. Regulated financial institutions should consider how cryptographic risks relate to existing compliance obligations.</p>
@@ -206,7 +206,7 @@ researchRevision: "916231c184711627b9cc2a1be73b5b5121ac8585"
 </article>
 </section>
 <section class="timeline-day" aria-labelledby="december-2">
-<h3 class="day-heading" id="december-2">December 2, 2026</h3>
+<h3 class="day-heading" id="december-2"><span class="calendar-tile" aria-hidden="true"><span class="calendar-month" data-label="DEC"></span><span class="calendar-day" data-label="02"></span></span><span class="calendar-date" data-weekday="Wednesday"><time datetime="2026-12-02">December 2, 2026</time></span></h3>
 <article class="entry"><div class="entry-heading"><span class="icon-group" aria-hidden="true"><img class="source-icon brand" src="/assets/images/ai-cryptography/icons/nsa.png" alt="NSA" width="36" height="36" decoding="async"></span><div><h4>NSA urges immediate acceleration of national security system migration</h4></div></div>
 <p>The NSA calls on owners, operators and vendors of US national security systems to accelerate post-quantum migration, citing AI-company disclosures and the longstanding quantum threat. Its priorities include inventories, firmware signatures, hardware roots of trust, CNSA 2.0 procurement requirements, upgrade planning and the risk of data collected now for later decryption.</p>
 <p><strong>Why it matters:</strong> The originating announcement highlights why migration takes time: hardware, firmware and procurement dependencies may outlive individual applications. Its immediate audience is national security systems, but the planning considerations are relevant to other organizations. It does not establish a practical compromise of commercial systems.</p>
