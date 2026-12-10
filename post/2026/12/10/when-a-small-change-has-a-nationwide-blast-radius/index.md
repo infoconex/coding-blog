@@ -41,7 +41,7 @@ On November 13, 2026, telecommunications instability prompted the FAA to issue a
 
 On November 30, [L3Harris attributed the disruption](https://www.l3harris.com/newsroom/press-release/2026/11/l3harris-updated-statement-related-nov-13-ground-stop) to equipment incompatibility compounded by a circuit upgrade. The precise propagation mechanism, actual failure boundaries and definitive root cause remain unverified in the public evidence reviewed.
 
-My [earlier article](/post/2026/11/16/when-a-network-problem-becomes-a-nationwide-ground-stop) explores the incident. Here, let's ask a question about our own systems:
+My earlier article, [When a Network Problem Becomes a Nationwide Ground Stop: Lessons for Software Engineers](/post/2026/11/16/when-a-network-problem-becomes-a-nationwide-ground-stop), explores the incident. Here, let's ask a question about our own systems:
 
 **How do we know that a failure in one part of our architecture will stay there?**
 
