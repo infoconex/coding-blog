@@ -37,6 +37,8 @@
 /* Temporary daily timeline layout preview only. */
 .cryptography-story .timeline-day { margin: 1.5rem 0 0; }
 .post-content .cryptography-story .day-heading { display: flex; align-items: center; gap: .85rem; margin: 0 0 1.15rem; padding: .35rem 0; border: 0; font-size: 1.25em; line-height: 1.25; scroll-margin-top: 6rem; }
+/* Keep generated heading permalink after the date, not before the calendar tile. */
+.post-content .cryptography-story .day-heading > .heading-anchor { position: static; order: 1; padding: 0; }
 .cryptography-story .calendar-tile { display: flex; flex-direction: column; flex: 0 0 3.5rem; overflow: hidden; border: 1px solid var(--line); border-radius: .4rem; text-align: center; background: var(--surface); }
 .cryptography-story .calendar-month { display: block; padding: .28rem .2rem; background: var(--line); color: var(--text); font: 700 .65rem/1.1 var(--font-mono); letter-spacing: .08em; }
 .cryptography-story .calendar-day { display: block; padding: .3rem .15rem .36rem; color: var(--text); font: 700 1.5rem/1 var(--font-sans, system-ui, sans-serif); font-variant-numeric: tabular-nums; }
