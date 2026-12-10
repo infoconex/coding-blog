@@ -192,7 +192,7 @@ Determine whether the existing safeguards are sufficient and what evidence suppo
 
 ## Sources and References
 
-- [Microsoft 365 Post-Incident Report — EX1550543 / MO1550821](https://www.365fanatic.com/wp-content/uploads/2026/11/postincidentreport-mo1550821.pdf), November 20, 2026, third-party hosted copy. Later report publication notices dated December 7 and 9 have been identified, but those versions have not been available for comparison.
+- [Microsoft 365 Post-Incident Report — EX1550543 / MO1550821](https://www.365fanatic.com/wp-content/uploads/2026/11/postincidentreport-mo1550821.pdf), November 20, 2026, third-party hosted copy.
 - [Google SRE — Addressing Cascading Failures](https://sre.google/sre-book/addressing-cascading-failures/).
 - [AWS Well-Architected — Static Stability](https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/rel_withstand_component_failures_static_stability.html).
 - [AWS Fault Isolation Boundaries](https://docs.aws.amazon.com/whitepapers/latest/aws-fault-isolation-boundaries/abstract-and-introduction.html).
