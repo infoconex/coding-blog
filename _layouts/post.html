@@ -159,15 +159,43 @@ layout: default
   </div>
 
   {% if page.series and series_type == 'collection' and series_url %}
-    <aside class="series-panel series-panel--footer" aria-labelledby="series-footer-heading">
+    {% assign collection_others = series_pages | where_exp: "item", "item.url != page.url" | where_exp: "item", "item.published != false" %}
+    {% assign collection_intros = collection_others | where: "seriesRole", "introduction" %}
+    {% assign collection_cases = collection_others | where_exp: "item", "item.seriesRole != 'introduction'" | sort: "date" | reverse %}
+    <aside class="series-panel series-panel--footer series-panel--collection" aria-labelledby="series-footer-heading">
       <div class="series-panel__head">
         <div>
           <div class="eyebrow">Explore the series</div>
           <h2 id="series-footer-heading"><a href="{{ series_url | relative_url }}">{{ page.series }}</a></h2>
+          {% if series_meta.introduction %}<p class="series-panel__summary">{{ series_meta.introduction | escape }}</p>{% endif %}
         </div>
-        <div class="series-panel__position">
-          <a href="{{ series_url | relative_url }}">View all use cases</a>
+      </div>
+      {% if collection_intros.size > 0 or collection_cases.size > 0 %}
+      <nav class="series-panel__discovery" aria-label="Other articles in this series">
+        {% if collection_intros.size > 0 %}
+        <div class="series-panel__group">
+          <h3 class="series-panel__group-heading">Series introduction</h3>
+          <ul class="series-panel__links">
+            {% for item in collection_intros limit:1 %}
+            <li><a href="{{ item.url | relative_url }}">{{ item.title | escape }}</a></li>
+            {% endfor %}
+          </ul>
         </div>
+        {% endif %}
+        {% if collection_cases.size > 0 %}
+        <div class="series-panel__group">
+          <h3 class="series-panel__group-heading">{% if page.seriesRole == 'introduction' %}Use cases{% else %}Other use cases{% endif %}</h3>
+          <ul class="series-panel__links">
+            {% for item in collection_cases limit:3 %}
+            <li><a href="{{ item.url | relative_url }}">{{ item.title | escape }}</a></li>
+            {% endfor %}
+          </ul>
+        </div>
+        {% endif %}
+      </nav>
+      {% endif %}
+      <div class="series-panel__position series-panel__all">
+        <a href="{{ series_url | relative_url }}">View all use cases <span aria-hidden="true">→</span></a>
       </div>
     </aside>
   {% elsif page.series and series_pages.size > 1 %}
