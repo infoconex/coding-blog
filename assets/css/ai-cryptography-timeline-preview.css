@@ -36,7 +36,19 @@
 
 /* Temporary daily timeline layout preview only. */
 .cryptography-story .timeline-day { margin: 1.5rem 0 0; }
-.cryptography-story .day-heading { margin: 0 0 1rem; padding: .65rem 0 .55rem; border-bottom: none; font-size: 1.25em; line-height: 1.3; scroll-margin-top: 6rem; }
+.post-content .cryptography-story .day-heading { display: flex; align-items: center; gap: .85rem; margin: 0 0 1.15rem; padding: .35rem 0; border: 0; font-size: 1.25em; line-height: 1.25; scroll-margin-top: 6rem; }
+.cryptography-story .calendar-tile { display: flex; flex-direction: column; flex: 0 0 3.5rem; overflow: hidden; border: 1px solid var(--line); border-radius: .4rem; text-align: center; background: var(--surface); }
+.cryptography-story .calendar-month { display: block; padding: .28rem .2rem; background: var(--line); color: var(--text); font: 700 .65rem/1.1 var(--font-mono); letter-spacing: .08em; }
+.cryptography-story .calendar-day { display: block; padding: .3rem .15rem .36rem; color: var(--text); font: 700 1.5rem/1 var(--font-sans, system-ui, sans-serif); font-variant-numeric: tabular-nums; }
+.cryptography-story .calendar-month::before, .cryptography-story .calendar-day::before { content: attr(data-label); }
+.cryptography-story .calendar-date { display: flex; flex-direction: column; gap: .2rem; min-width: 0; }
+.cryptography-story .calendar-date::before { content: attr(data-weekday); font-size: 1em; font-weight: 700; color: var(--text); }
+.cryptography-story .calendar-date time { color: var(--muted); font-size: .72em; font-weight: 500; }
+@media (max-width: 500px) {
+  .post-content .cryptography-story .day-heading { gap: .65rem; }
+  .cryptography-story .calendar-tile { flex-basis: 3rem; }
+  .cryptography-story .calendar-day { font-size: 1.3rem; }
+}
 .cryptography-story .timeline-day .entry-heading { align-items: start; grid-template-columns: max-content minmax(0, 1fr); }
 .cryptography-story .timeline-day .entry-heading .icon-group { grid-row: 1; align-self: start; }
 .cryptography-story .timeline-day .entry-heading h4 { grid-column: 2; grid-row: 1; align-self: center; min-width: 0; font-size: 1.15em; line-height: 1.3; margin: 0; overflow-wrap: anywhere; }
