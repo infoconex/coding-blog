@@ -20,7 +20,10 @@ tags:
 series: "If We Knew Then What We Know Now"
 seriesOrder: 3
 seriesRole: use-case
+image: /post/2026/12/10/when-a-small-change-has-a-nationwide-blast-radius/images/when-a-small-change-has-a-nationwide-blast-radius-banner.webp
 ---
+
+![An engineer watches a localized software change propagate through a nationwide network of interconnected systems.](images/when-a-small-change-has-a-nationwide-blast-radius-banner.webp)
 
 “We're only deploying to one customer's environment.”
 
