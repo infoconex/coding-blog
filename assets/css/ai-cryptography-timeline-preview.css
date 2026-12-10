@@ -44,7 +44,7 @@
 .cryptography-story .calendar-day { display: block; padding: .3rem .15rem .36rem; color: var(--text); font: 700 1.5rem/1 var(--font-sans, system-ui, sans-serif); font-variant-numeric: tabular-nums; }
 .cryptography-story .calendar-month::before, .cryptography-story .calendar-day::before { content: attr(data-label); }
 .cryptography-story .calendar-date { display: flex; flex-direction: column; gap: .2rem; min-width: 0; }
-.cryptography-story .calendar-date::before { content: attr(data-weekday); font-size: 1em; font-weight: 700; color: var(--text); }
+.cryptography-story .calendar-date::before { content: attr(data-weekday); font-size: 1.2em; font-weight: 700; color: var(--text); }
 .cryptography-story .calendar-date time { color: var(--muted); font-size: .72em; font-weight: 500; }
 @media (max-width: 500px) {
   .post-content .cryptography-story .day-heading { gap: .65rem; }
