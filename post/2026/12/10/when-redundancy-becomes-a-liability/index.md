@@ -21,7 +21,10 @@ series: "If We Knew Then What We Know Now"
 seriesOrder: 4
 seriesRole: use-case
 sourceArticle: "/post/2026/11/13/learning-from-outages-protecting-services-and-customers"
+image: /post/2026/12/10/when-redundancy-becomes-a-liability/images/when-redundancy-becomes-a-liability-banner.webp
 ---
+
+![Illustration of engineers monitoring an escalating outage as failover redirects traffic from a failed gateway cluster to an overloaded redundant cluster.](images/when-redundancy-becomes-a-liability-banner.webp)
 
 “We have redundant infrastructure. If one system fails, another automatically takes over.”
 
