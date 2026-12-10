@@ -33,3 +33,28 @@
 @media print {
   .cryptography-story .entry { break-inside: avoid; }
 }
+
+/* Daily timeline headings and inline event icons. */
+.cryptography-story .timeline-day { margin: 1.5rem 0 0; }
+.post-content .cryptography-story .day-heading { display: flex; align-items: center; gap: .85rem; margin: 0 0 1.15rem; padding: .35rem 0; border: 0; font-size: 1.25em; line-height: 1.25; scroll-margin-top: 6rem; }
+/* Keep generated heading permalink after the date, not before the calendar tile. */
+.post-content .cryptography-story .day-heading > .heading-anchor { position: static; order: 1; padding: 0; }
+.cryptography-story .calendar-tile { display: flex; flex-direction: column; flex: 0 0 3.5rem; overflow: hidden; border: 1px solid var(--line); border-radius: .4rem; text-align: center; background: var(--surface); }
+.cryptography-story .calendar-month { display: block; padding: .28rem .2rem; background: var(--line); color: var(--text); font: 700 .65rem/1.1 var(--font-mono); letter-spacing: .08em; }
+.cryptography-story .calendar-day { display: block; padding: .3rem .15rem .36rem; color: var(--text); font: 700 1.5rem/1 var(--font-sans, system-ui, sans-serif); font-variant-numeric: tabular-nums; }
+.cryptography-story .calendar-month::before, .cryptography-story .calendar-day::before { content: attr(data-label); }
+.cryptography-story .calendar-date { display: flex; flex-direction: column; gap: .2rem; min-width: 0; }
+.cryptography-story .calendar-date::before { content: attr(data-weekday); font-size: 1.2em; font-weight: 700; color: var(--text); }
+.cryptography-story .calendar-date time { color: var(--muted); font-size: .72em; font-weight: 500; }
+@media (max-width: 500px) {
+  .post-content .cryptography-story .day-heading { gap: .65rem; }
+  .cryptography-story .calendar-tile { flex-basis: 3rem; }
+  .cryptography-story .calendar-day { font-size: 1.3rem; }
+}
+/* Inline flow gives the first line room beside the icons and subsequent lines full width. */
+.cryptography-story .timeline-day .entry-heading { display: block; line-height: 1.5; }
+.cryptography-story .timeline-day .entry-heading .icon-group { display: inline-flex; max-width: 100%; vertical-align: middle; margin-right: 8px; }
+.cryptography-story .timeline-day .entry-heading h4 { display: inline; font-size: 1.15em; line-height: 1.5; margin: 0; overflow-wrap: anywhere; }
+.cryptography-story .timeline-day .entry-heading .date { display: block; margin-top: 4px; }
+.cryptography-story .timeline-day .entry:last-child { padding-bottom: 12px; }
+@media print { .cryptography-story .day-heading { break-after: avoid; } }
