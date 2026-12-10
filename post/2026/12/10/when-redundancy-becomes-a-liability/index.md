@@ -6,7 +6,7 @@ date: "2026-12-10"
 updated: "2026-12-10"
 slug: "when-redundancy-becomes-a-liability"
 author: "Jim Scott"
-published: false
+published: true
 featured: false
 permalink: "/post/2026/12/10/when-redundancy-becomes-a-liability"
 description: "Evaluate whether redundancy, failover and traffic redistribution protect healthy infrastructure or amplify outages, and learn how to verify resilience."
