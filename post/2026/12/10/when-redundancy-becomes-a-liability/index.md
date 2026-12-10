@@ -41,7 +41,7 @@ On November 12, 2026, a Microsoft 365 outage disrupted Outlook, Exchange Online 
 According to Microsoft's [November 20 post-incident report](https://www.365fanatic.com/wp-content/uploads/2026/11/postincidentreport-mo1550821.pdf), several conditions converged:
 
 - Reduced gateway capacity during routine deployment.
-- Teams traffic redirected to infrastructure also supporting Exchange Online.
+- A regional Teams routing issue that triggered worldwide redirection of Teams traffic to gateways also supporting Exchange Online.
 - Increasing demand as North America approached peak usage.
 - A previously undetected Windows contention defect specific to the affected gateway configuration.
 
@@ -61,7 +61,7 @@ Here, let's examine a different question: **How do we know our redundancy mechan
 
 Redundancy provides alternative resources. Resilience is our ability to withstand disruption and continue or recover essential business operations.
 
-One does not guarantee the other.
+Redundancy can amplify an outage when failover sends more work to surviving resources than they can safely handle, or exposes them to the same failure condition.
 
 Consider these five illustrative scenarios. They are not reconstructions of Microsoft's architecture.
 
@@ -75,7 +75,7 @@ When one becomes unavailable, automatic failover directs all 140 requests per se
 
 *Figure 2. Available capacity falls below demand.*
 
-Latency may increase, requests accumulate and retries introduce additional demand.
+Latency can increase, requests can accumulate, and retries may introduce additional demand.
 
 **Our total installed capacity was sufficient. Our surviving capacity is not.**
 
@@ -121,7 +121,7 @@ One region fails. Its workload is redistributed to the remaining two, pushing bo
 
 Each routing decision may appear reasonable. Collectively, those decisions can compromise the entire system.
 
-Region-scoped failover, smaller failure domains and bounded traffic redistribution can help contain the impact.
+Region-scoped failover, smaller failure domains and bounded traffic redistribution can help contain the impact. [Google's SRE guidance on cascading failures](https://sre.google/sre-book/addressing-cascading-failures/) explains this feedback effect.
 
 **Sometimes accepting a localized disruption is preferable to exposing every customer to it.**
 
@@ -178,7 +178,7 @@ For example, a business might require customer transactions to remain within agr
 
 Verification should demonstrate whether critical operations remain available, failures stay within acceptable boundaries, and previously accepted transactions are not lost or unintentionally duplicated.
 
-Begin with controlled tests in representative nonproduction environments, using appropriate safeguards and explicit stopping conditions.
+Begin with controlled tests in representative nonproduction environments, using appropriate safeguards and explicit stopping conditions. [Microsoft's reliability testing guidance](https://learn.microsoft.com/en-us/azure/well-architected/reliability/reliability-test) offers a starting point.
 
 ## Redundancy is not the objective
 
@@ -192,7 +192,7 @@ Determine whether the existing safeguards are sufficient and what evidence suppo
 
 ## Sources and References
 
-- [Microsoft 365 Post-Incident Report — EX1550543 / MO1550821](https://www.365fanatic.com/wp-content/uploads/2026/11/postincidentreport-mo1550821.pdf), November 20, 2026, third-party hosted copy.
+- [Microsoft 365 Post-Incident Report — EX1550543 / MO1550821](https://www.365fanatic.com/wp-content/uploads/2026/11/postincidentreport-mo1550821.pdf), November 20, 2026, third-party hosted copy. Later report publication notices dated December 7 and 9 have been identified, but those versions have not been available for comparison.
 - [Google SRE — Addressing Cascading Failures](https://sre.google/sre-book/addressing-cascading-failures/).
 - [AWS Well-Architected — Static Stability](https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/rel_withstand_component_failures_static_stability.html).
 - [AWS Fault Isolation Boundaries](https://docs.aws.amazon.com/whitepapers/latest/aws-fault-isolation-boundaries/abstract-and-introduction.html).
