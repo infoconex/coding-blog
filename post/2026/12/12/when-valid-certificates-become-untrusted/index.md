@@ -6,7 +6,7 @@ date: "2026-12-12"
 updated: "2026-12-12"
 slug: "when-valid-certificates-become-untrusted"
 author: "Jim Scott"
-published: false
+published: true
 featured: false
 permalink: "/post/2026/12/12/when-valid-certificates-become-untrusted"
 description: "Learn how upcoming certificate trust changes can disrupt healthy applications, APIs and external integrations, and how engineering teams can prepare."
