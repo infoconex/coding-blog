@@ -1,13 +1,24 @@
-/* Offline educational model; not a validator or scanner. */
 'use strict';
-const data=JSON.parse(document.getElementById('fixture-data').textContent);
-const certs=Object.fromEntries(data.map(c=>[c.id,c]));
-const paths={A:['leaf-old','issuer-a','root-a'],B:['leaf-old','issuer-b','root-b'],C:['leaf-p256-ca','issuer-p256','root-b'],D:['leaf-new','issuer-b','root-b'],U:['leaf-old']};
-const names={A:'Path A — P-256 root',B:'Path B — RSA root',C:'P-256 issuing CA',D:'Replacement — P-256 leaf',U:'Incomplete path'};
-function node(tag,txt,cls){const e=document.createElement(tag);if(txt!==undefined)e.textContent=txt;if(cls)e.className=cls;return e;}
-function card(id){const c=certs[id],d=node('details',undefined,'certificate');d.append(node('summary',`${c.ca?(c.subject===c.issuer?'Root':'Intermediate'):'Leaf'} · ${c.subject} · ${c.key}`));const dl=node('dl');for(const [k,v] of [['Fixture',id],['Subject',c.subject],['Issuer',c.issuer],['Serial (decimal)',c.serial],['Subject public key',c.key],['Issuer signature',c.signature],['Validity (UTC)',`${c.notBefore} 00:00 → ${c.notAfter} 00:00`],['SAN',c.san||'Not present'],['Basic constraints',c.ca?`CA=true; path length ${c.pathLen}`:'CA=false'],['Key usage',c.keyUsage],['Extended key usage',c.eku||'Not present'],['Certificate SHA-256',c.fingerprint],['SPKI SHA-256',c.spki]]){dl.append(node('dt',k),node('dd',String(v)));}d.append(dl);return d;}
-function select(parent,label,options,initial){const l=node('label',label+' '),s=node('select');for(const [v,t] of options){const o=node('option',t);o.value=v;s.append(o);}s.value=initial;l.append(s);parent.append(l);return s;}
-function result(path,context,date){const ids=paths[path],cs=ids.map(x=>certs[x]);const complete=path!=='U';const dateOK=cs.every(c=>date>=c.notBefore&&date<c.notAfter);let exposure=(!complete||context==='unknown')?'Inconclusive':context==='private'?'Not affected by this rule (private PKI excluded)':cs.some(c=>c.ca&&c.key==='P-256')?'Affected':'Not affected by this rule';let timing=exposure==='Affected'?(date<'2027-03-15'?'Prospective exposure; before announced date.':'Announced restriction applies in this model.'):'No affirmative restriction finding for this scenario.';return {exposure,dates:!dateOK?'Outside a certificate validity window.':complete?'Within certificate date windows; not a validation verdict.':'Known leaf within date window; path incomplete.',timing};}
-function mount(el){const mode=el.dataset.component;el.replaceChildren();if(mode==='inspect'){for(const c of data)el.append(card(c.id));return;}if(mode==='algorithms'){const a=node('div',undefined,'compare');a.append(card('issuer-p256'),card('issuer-b'));el.append(a);return;}if(mode==='replacement'){const a=node('div',undefined,'compare');a.append(card('leaf-old'),card('leaf-new'));el.append(a,node('p','The two leaf fingerprints and SPKI hashes differ. Verify the actual deployed certificate and its selected trust path.'));return;}
-const opts=Object.entries(names);const p=select(el,'Trust path',mode==='paths'?opts.filter(([k])=>['A','B','U'].includes(k)):opts,mode==='assessment'?'C':'A');let c,d;if(mode!=='paths'){c=select(el,'Trust context',[['public','Hypothetical Chrome Root Store'],['private','Locally trusted private PKI'],['unknown','Unknown']], 'public');d=select(el,'Assessment date (UTC midnight)',[['2027-02-28','February 28, 2027'],['2027-03-14','March 14, 2027'],['2027-03-15','March 15, 2027'],['2027-03-21','March 21, 2027'],['2027-05-16','May 16, 2027']],mode==='assessment'?'2027-03-15':'2027-03-14');}const out=node('div',undefined,'chain'),status=node('p',undefined,'result');status.setAttribute('role','status');el.append(out,status);function update(){out.replaceChildren(...paths[p.value].map(card));if(mode==='paths'){status.textContent=p.value==='U'?'Observed: missing issuer failed explicit OpenSSL verification. Algorithm assessment inconclusive.':'Observed: this supplied path verified using its explicit lab root on March 15, 2027.';}else{const r=result(p.value,c.value,d.value);status.textContent=`Policy exposure: ${r.exposure}. ${r.timing} Dates: ${r.dates}`;}}p.addEventListener('change',update);if(c)c.addEventListener('change',update);if(d)d.addEventListener('change',update);update();}
-document.querySelectorAll('[data-component]').forEach(mount);
+document.querySelectorAll('.guided').forEach(g=>{
+  const steps=Array.from(g.querySelectorAll('.lesson-step')), controls=g.querySelector('.lesson-controls'), prev=g.querySelector('[data-prev]'),next=g.querySelector('[data-next]'),done=g.querySelector('.done'),revisit=g.querySelector('[data-revisit]'),meter=g.querySelector('.meter'),progress=g.querySelector('.progress');
+  let index=0,finished=false;
+  steps.forEach(()=>meter.append(document.createElement('span')));
+  function render(focus=false){
+    steps.forEach((s,i)=>s.hidden=finished||i!==index);
+    controls.hidden=finished;done.hidden=!finished;prev.disabled=index===0;
+    next.textContent=index===steps.length-1?'Finish':'Continue';
+    progress.textContent=finished?'Completed':`Step ${index+1} of ${steps.length}`;
+    Array.from(meter.children).forEach((s,i)=>s.classList.toggle('on',finished||i<=index));
+    if(focus)(finished?revisit:steps[index].querySelector('h3')).focus({preventScroll:true});
+  }
+  function advance(){if(index===steps.length-1)finished=true;else index++;render(true);}
+  prev.addEventListener('click',()=>{if(index>0){index--;render(true);}});
+  next.addEventListener('click',advance);
+  g.querySelectorAll('[data-advance]').forEach(b=>b.addEventListener('click',advance));
+  revisit.addEventListener('click',()=>{finished=false;index=0;render(true);});
+  render();
+});
+document.querySelectorAll('.quiz input').forEach(r=>r.addEventListener('change',()=>{
+  const f=r.closest('.quiz').querySelector('.feedback');
+  f.textContent=r.value==='ec'?'Correct. P-256 is the subject key; RSA describes the issuer signature.':'Look again at Subject Public Key. RSA is how the issuer signed this certificate.';
+}));
