@@ -169,7 +169,12 @@ def inspect_page(page: SeoParser, *, article: bool, about: bool,
                 f"{kind}canonical path {parsed.path!r} differs from built page URL {urlsplit(expected_url).path!r}")
 
     directives = " ".join(page.meta.get("robots", [])).lower()
-    if re.search(r"\bnoindex\b", directives):
+    # The explicitly designated unlisted technical review is not a search landing page.
+    preview = (expected_url == SITE_URL.rstrip("/") + "/prototypes/case-004-technical-companions/"
+               and page.meta.get("coding-editorial-preview") == ["true"])
+    if preview and not re.search(r"\bnoindex\b", directives):
+        add("SEO006", "ERROR", "editorial preview must contain robots noindex")
+    elif not preview and re.search(r"\bnoindex\b", directives):
         add("SEO006", "ERROR", "indexable page unexpectedly contains robots noindex")
 
     for key in SOCIAL_KEYS:
