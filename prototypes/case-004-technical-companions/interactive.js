@@ -9,9 +9,23 @@ document.querySelectorAll('.guided').forEach(g=>{
     next.textContent=index===steps.length-1?'Finish':'Continue';
     progress.textContent=finished?'Completed':`Step ${index+1} of ${steps.length}`;
     Array.from(meter.children).forEach((s,i)=>s.classList.toggle('on',finished||i<=index));
-    if(focus)(finished?revisit:steps[index].querySelector('h3')).focus({preventScroll:true});
+    if(focus&&!finished)steps[index].querySelector('h3').focus({preventScroll:true});
   }
-  function advance(){if(index===steps.length-1)finished=true;else index++;render(true);}
+  function advance(){
+    if(finished)return;
+    if(index===steps.length-1){
+      // The narrative, not the next exercise, is the destination.
+      const continuation=g.nextElementSibling;
+      finished=true;render();
+      if(continuation){
+        continuation.setAttribute('tabindex','-1');
+        continuation.focus({preventScroll:true});
+        continuation.scrollIntoView({block:'start',inline:'nearest',behavior:'instant'});
+      }else{revisit.focus();}
+      return;
+    }
+    index++;render(true);
+  }
   prev.addEventListener('click',()=>{if(index>0){index--;render(true);}});
   next.addEventListener('click',advance);
   g.querySelectorAll('[data-advance]').forEach(b=>b.addEventListener('click',advance));
