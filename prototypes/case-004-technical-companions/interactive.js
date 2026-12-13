@@ -30,7 +30,6 @@ document.querySelectorAll('.guided').forEach(g=>{
   skip.addEventListener('click',()=>returnToArticle(true));
   prev.addEventListener('click',()=>{if(index>0){index--;render(true);}});
   next.addEventListener('click',advance);
-  g.querySelectorAll('[data-advance]').forEach(b=>b.addEventListener('click',advance));
   revisit.addEventListener('click',()=>{finished=false;skipped=false;index=0;render(true);});
   render();
 });

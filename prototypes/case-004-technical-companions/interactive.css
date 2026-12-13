@@ -2,3 +2,5 @@
 .guided{overflow-anchor:none} .guided + p,.guided + h2{scroll-margin-top:24px} .guided + p:focus,.guided + h2:focus{outline:none}
 
 .lesson-controls{flex-wrap:wrap;justify-content:flex-start}.lesson-controls [data-next]{margin-left:auto}.lesson-controls .skip-reading{flex-basis:100%;border:0;background:transparent;text-align:right;color:var(--accent);padding:.4rem .1rem;font-size:.85rem}.lesson-step h3{scroll-margin-top:16px}.done-message{margin:.4em 0}
+
+.browser .site-icon,.browser .menu-choice{cursor:default}.browser .site-icon.inactive{border-color:transparent;background:#e8eef5;color:#536b7c}.browser .menu-choice.current{box-shadow:0 0 0 2px #2874d425}.browser .cert-field:not(.selected){background:transparent}.browser .cert-field.selected{border:2px solid #397cac;background:#dceaf0}.field-explanation{margin-top:12px}
