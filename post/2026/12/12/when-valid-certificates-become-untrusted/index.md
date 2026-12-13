@@ -56,6 +56,8 @@ Following the December 2, 2026, NSA advisory, technology providers have announce
 | March 15, 2027 | [Chrome](https://blog.google/security/keeping-https-connections-safe-in-chrome/), [Edge and WebView2](https://blogs.windows.com/msedgedev/2026/12/04/post-quantum-certificate-changes-coming-to-microsoft-edge/) plan restrictions on affected CA chains. |
 | By March 15, 2027 | [Google Trust Services](https://developers.google.com/public-key-infrastructure/updates/december2026-issuing-ca-defaults) plans to revoke its P-256 intermediates. |
 
+We are tracking these announcements and subsequent developments in [AI and Cryptography: The Developing Story](/post/2026/12/07/ai-and-cryptography-the-developing-story).
+
 Cloudflare alone expects to renew more than 100 million certificates early. Proactive migration is intended to prevent disruption, not predict it.
 
 These are announced plans, not a universal ban on P-256 website certificates. Chrome's restriction applies to chains anchored in its public root store, not locally trusted private PKI.
@@ -118,5 +120,4 @@ Engineering for reliability means understanding not only what your applications 
 
 **Further reading**
 
-- [AI and Cryptography: The Developing Story](/post/2026/12/07/ai-and-cryptography-the-developing-story)
 - [Microsoft — Cross-platform cryptography in .NET](https://learn.microsoft.com/dotnet/standard/security/cross-platform-cryptography)
