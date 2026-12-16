@@ -127,10 +127,16 @@ layout: default
           <div class="eyebrow">{% if page.seriesRole == 'introduction' %}Series introduction{% else %}Series use case{% endif %}</div>
           <h2 id="series-heading"><a href="{{ series_url | relative_url }}">{{ page.series }}</a></h2>
         </div>
-        <div class="series-panel__position">
-          <a href="{{ series_url | relative_url }}">View series</a>
-        </div>
       </div>
+      <nav class="series-panel__nav series-panel__nav--footer" aria-label="Series navigation before article">
+        {% if series_previous %}
+          <a href="{{ series_previous.url | relative_url }}"><span>← Previous article</span><strong>{{ series_previous.title }}</strong></a>
+        {% else %}<span aria-hidden="true"></span>{% endif %}
+        <a class="series-panel__overview" href="{{ series_url | relative_url }}"><span>Series overview</span><strong>View complete series</strong></a>
+        {% if series_next %}
+          <a href="{{ series_next.url | relative_url }}"><span>Next article →</span><strong>{{ series_next.title }}</strong></a>
+        {% else %}<span aria-hidden="true"></span>{% endif %}
+      </nav>
     </aside>
   {% elsif page.series and series_pages.size > 1 %}
     <aside class="series-panel" aria-labelledby="series-heading">
