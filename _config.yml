@@ -55,6 +55,9 @@ profile_links:
   - title: LinkedIn
     url: https://www.linkedin.com/in/jim-scott-a57782177/
 
+# Google Search Console ownership verification (public HTML metadata).
+google_site_verification: "QF4UuDBxG4ClvoJcgC6ZGAV8Yx7UFaP5YZdlyJAtEcg"
+
 # SEO/social defaults consumed by jekyll-seo-tag.
 social:
   name: Jim Scott

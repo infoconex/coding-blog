@@ -6,7 +6,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from validate_seo import audit_site, inspect_html
+from validate_seo import audit_homepage_verification, audit_site, inspect_html
 
 
 URL = "https://coding.infoconex.com/post/2010/01/04/ASPNET-MVC-Tutorials"
@@ -41,6 +41,41 @@ def article_markup(*, author_url: bool = True, extra: str = "", schema: bool = T
         '<meta name="twitter:card" content="summary_large_image">'
         + extra + structured_data + "</head><body></body></html>"
     )
+
+
+class HomepageVerificationTests(unittest.TestCase):
+    # Keep this independent of the validator's constant so accidental token changes fail.
+    tag = '<meta name="google-site-verification" content="QF4UuDBxG4ClvoJcgC6ZGAV8Yx7UFaP5YZdlyJAtEcg" />'
+
+    def test_exact_tag_in_head_passes(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / "index.html").write_text(
+                "<html><head>" + self.tag + "</head><body></body></html>", encoding="utf-8")
+            self.assertEqual(audit_homepage_verification(root), [])
+
+    def test_missing_wrong_duplicate_or_misplaced_tag_fails(self):
+        cases = {
+            "missing": ("", ""),
+            "wrong": (self.tag.replace("QF4UuDBxG4ClvoJcgC6ZGAV8Yx7UFaP5YZdlyJAtEcg", "wrong"), ""),
+            "duplicate": (self.tag + self.tag, ""),
+            "body": ("", self.tag),
+            "head_and_body": (self.tag, self.tag),
+            "property_only": (self.tag.replace('name=', 'property='), ""),
+            "commented": ("<!--" + self.tag + "-->", ""),
+        }
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            for label, (head, body) in cases.items():
+                with self.subTest(label=label):
+                    (root / "index.html").write_text(
+                        "<html><head>" + head + "</head><body>" + body + "</body></html>",
+                        encoding="utf-8")
+                    self.assertEqual([f.code for f in audit_homepage_verification(root)], ["SEO050"])
+
+    def test_missing_homepage_fails(self):
+        with tempfile.TemporaryDirectory() as directory:
+            self.assertEqual([f.code for f in audit_homepage_verification(Path(directory))], ["SEO050"])
 
 
 class RenderedSeoTests(unittest.TestCase):

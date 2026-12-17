@@ -20,6 +20,7 @@ from urllib.parse import unquote, urljoin, urlsplit
 SITE_HOST = "coding.infoconex.com"
 SITE_URL = "https://" + SITE_HOST + "/"
 AUTHOR_URL = SITE_URL + "about/"
+GOOGLE_SITE_VERIFICATION = "QF4UuDBxG4ClvoJcgC6ZGAV8Yx7UFaP5YZdlyJAtEcg"
 PORTRAIT_URL = SITE_URL + "assets/images/about/jim-scott.webp"
 ARTICLE_PATH = re.compile(r"^/post/\d{4}/\d{2}/\d{2}/[^/]+/?$")
 ARTICLE_FILE = re.compile(r"^post/\d{4}/\d{2}/\d{2}/[^/]+(?:/index\.html|\.html)?$")
@@ -48,10 +49,18 @@ class SeoParser(HTMLParser):
         self.json_ld: list[str] = []
         self._json_content: list[str] | None = None
         self.is_redirect = False
+        self.in_head = False
+        self.google_verification: list[tuple[bool, str]] = []
 
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
         data = dict(attrs)
+        if tag == "head":
+            self.in_head = True
+        elif tag == "body":
+            self.in_head = False
         if tag == "meta":
+            if (data.get("name") or "").lower() == "google-site-verification":
+                self.google_verification.append((self.in_head, data.get("content") or ""))
             if (data.get("http-equiv") or "").lower() == "refresh" and re.match(
                 r"^\s*\d+\s*;\s*url\s*=", data.get("content") or "", re.I
             ):
@@ -69,6 +78,8 @@ class SeoParser(HTMLParser):
             self._json_content.append(data)
 
     def handle_endtag(self, tag: str) -> None:
+        if tag == "head":
+            self.in_head = False
         if tag == "script" and self._json_content is not None:
             self.json_ld.append("".join(self._json_content))
             self._json_content = None
@@ -400,11 +411,31 @@ def audit_site(root: Path) -> tuple[int, int, list[str]]:
     return pages, articles, [f.display() for f in findings if f.severity == "ERROR"]
 
 
+def audit_homepage_verification(root: Path) -> list[Finding]:
+    """Require the approved public Google verification tag in the built homepage head."""
+    homepage = root / "index.html"
+    try:
+        markup = homepage.read_text(encoding="utf-8")
+    except (OSError, UnicodeError) as exc:
+        return [Finding("SEO050", "ERROR", f"cannot read homepage for Google verification: {exc}",
+                        "index.html", SITE_URL)]
+    parser = SeoParser()
+    parser.feed(markup)
+    parser.close()
+    if parser.google_verification != [(True, GOOGLE_SITE_VERIFICATION)]:
+        return [Finding("SEO050", "ERROR",
+                        "homepage must contain exactly one google-site-verification meta tag "
+                        "with the approved token inside the HTML head",
+                        "index.html", SITE_URL)]
+    return []
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--site-dir", type=Path, default=Path("_site"))
     options = parser.parse_args()
     pages, articles, findings = audit_site_detailed(options.site_dir)
+    findings.extend(audit_homepage_verification(options.site_dir))
     print(f"SEO audit: {pages} HTML pages, {articles} articles")
     for finding in findings:
         print(finding.display())
