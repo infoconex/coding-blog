@@ -3,7 +3,7 @@ layout: post
 title: "When Valid Certificates Become Untrusted"
 seoTitle: "When Certificate Trust Changes Break Applications"
 date: "2026-12-12"
-updated: "2026-12-12"
+updated: "2026-12-14"
 slug: "when-valid-certificates-become-untrusted"
 author: "Jim Scott"
 published: true
@@ -49,12 +49,19 @@ Following the December 2, 2026, NSA advisory, technology providers announced acc
 
 | Target date | Announced change |
 |---|---|
+| January 6, 2027 | [AWS Certificate Manager](https://bugzilla.mozilla.org/show_bug.cgi?id=2104139) plans to reject P-256 certificate requests through its ACME service, including renewals. |
 | January 15, 2027 | [Cloudflare](https://blog.cloudflare.com/pq-your-domain) targets replacement of affected managed visitor-facing certificates. |
 | February 23, 2027 | [Windows](https://github.com/TrustedRootProgram/Program-Requirements/blob/main/Announcements.md) plans to remove trust in ECDSA P-256 roots in the Microsoft Trusted Root Program. |
 | March 15, 2027 | [Chrome](https://blog.google/security/keeping-https-connections-safe-in-chrome/), [Edge and WebView2](https://blogs.windows.com/msedgedev/2026/12/04/post-quantum-certificate-changes-coming-to-microsoft-edge/) plan restrictions on affected CA chains. |
 | By March 15, 2027 | [Google Trust Services](https://developers.google.com/public-key-infrastructure/updates/december2026-issuing-ca-defaults) plans to revoke its P-256 intermediates. |
 
-We are tracking these announcements and subsequent developments in [AI and Cryptography: The Developing Story](/post/2026/12/07/ai-and-cryptography-the-developing-story).
+### December 14 update on issuance and renewals
+
+- **Sectigo** says affected public ECC TLS and S/MIME certificates issued or renewed from December 14 will use new issuing CAs, primarily P-384. Its [transition report](https://bugzilla.mozilla.org/show_bug.cgi?id=2104145) says nearly all affected TLS CAs have stopped issuing, with possible emergency reactivation subject to approval. If you pin a CA or intermediate, check the replacement chain before renewal. See [Sectigo’s announcement](https://www.sectigo.com/resource-library/december-14-update-deprecation-of-ecc-p-256-issuing-cas).
+- **AWS Certificate Manager** plans to reject ECDSA P-256 certificate requests through ACME from January 6, including renewals. Update the client to request P-384 and check that your trust configuration accepts the new chain. Exported managed certificates still need to be redeployed after replacement. See the [AWS customer notice](https://bugzilla.mozilla.org/show_bug.cgi?id=2104139) and [ACME documentation](https://docs.aws.amazon.com/en_en/acm/latest/userguide/acm-acme.html).
+- **Google Trust Services** reports that the maximum lifetime for ECDSA certificates issued by affected P-256 intermediates is now 60 days. ACME requests for longer validity are rejected. Check renewal schedules and explicit validity requests against the certificate’s actual dates. See the [lifetime notice](https://developers.google.com/public-key-infrastructure/updates/december2026-ecdsa-certificate-lifetime) and [transition report](https://bugzilla.mozilla.org/show_bug.cgi?id=2104141).
+
+We are tracking these announcements and subsequent developments in [AI and Cryptography: The Developing Story](/post/2026/12/07/ai-and-cryptography-the-developing-story), including the [issuer progress reports](/post/2026/12/07/ai-and-cryptography-the-developing-story#chrome-public-ca-transition-reporting).
 
 These plans are not a universal ban on P-256 website certificates. Chrome's restriction concerns paths anchored in its public root store, not locally trusted private PKI. CA revocation and platform trust restrictions are different mechanisms, and their effects depend on the client's validation behavior.
 
@@ -177,3 +184,10 @@ An integration should not be marked ready just because a vendor says it plans to
 Your application does not have to change for its dependencies to change.
 
 **Engineering for reliability means knowing which trust decisions your application depends on, who controls them, and how you will know when they change.**
+
+## Sources and References
+
+- Browser and platform policies · [Chrome](https://blog.google/security/keeping-https-connections-safe-in-chrome/), [Microsoft Trusted Root Program](https://github.com/TrustedRootProgram/Program-Requirements/blob/main/Announcements.md), [Edge and WebView2](https://blogs.windows.com/msedgedev/2026/12/04/post-quantum-certificate-changes-coming-to-microsoft-edge/)
+- Issuer migration plans · [Cloudflare](https://blog.cloudflare.com/pq-your-domain), [Sectigo announcement](https://www.sectigo.com/resource-library/december-14-update-deprecation-of-ecc-p-256-issuing-cas), [Sectigo progress](https://bugzilla.mozilla.org/show_bug.cgi?id=2104145), [Google Trust Services roadmap](https://developers.google.com/public-key-infrastructure/updates/december2026-issuing-ca-defaults)
+- Certificate automation · [AWS customer notice](https://bugzilla.mozilla.org/show_bug.cgi?id=2104139), [AWS ACME documentation](https://docs.aws.amazon.com/en_en/acm/latest/userguide/acm-acme.html), [GTS lifetime notice](https://developers.google.com/public-key-infrastructure/updates/december2026-ecdsa-certificate-lifetime), [GTS transition report](https://bugzilla.mozilla.org/show_bug.cgi?id=2104141)
+- Client diagnostics · [OpenSSL command reference](https://docs.openssl.org/3.5/man1/openssl-s_client/), [Microsoft cross-platform cryptography](https://learn.microsoft.com/dotnet/standard/security/cross-platform-cryptography)
