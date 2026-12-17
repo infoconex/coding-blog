@@ -38,7 +38,7 @@ researchRevision: "20b3b60704b8789f1dbdb4ef939d6c9d54829339"
 <p>For engineering and technology leaders, the priority is to understand where cryptography is used, identify the systems and information most at risk, verify supplier capabilities, and design migration plans that allow algorithms to be replaced without disrupting critical operations.</p>
 </section>
 <section id="recent"><h2>Recent developments</h2>
-<p class="note">Beginning December 10, developments are generally grouped by the date we report them; original publication dates are identified in each new entry. The December 16 developments were reported shortly after midnight Pacific time on December 17.</p>
+<p class="note">Beginning December 10, developments are grouped by the date we report them; original publication dates are identified in each new entry.</p>
 <nav aria-label="Jump to timeline date"><p><strong>Jump to December:</strong> <a href="#december-16">16</a> · <a href="#december-15">15</a> · <a href="#december-14">14</a> · <a href="#december-12">12</a> · <a href="#december-11">11</a> · <a href="#december-10">10</a> · <a href="#december-9">9</a> · <a href="#december-8">8</a> · <a href="#december-7">7</a> · <a href="#december-6">6</a> · <a href="#december-5">5</a> · <a href="#december-4">4</a> · <a href="#december-3">3</a> · <a href="#december-2">2</a></p></nav>
 <section class="timeline-day" aria-labelledby="december-16">
 <h3 class="day-heading" id="december-16"><span class="calendar-tile" aria-hidden="true"><span class="calendar-month" data-label="DEC"></span><span class="calendar-day" data-label="16"></span></span><span class="calendar-date" data-weekday="Wednesday"><time datetime="2026-12-16">December 16, 2026</time></span></h3>
