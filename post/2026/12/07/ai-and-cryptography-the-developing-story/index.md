@@ -1,6 +1,8 @@
 ---
 layout: post
 hideHeaderDates: true
+researchUpdatedAt: "2026-12-20T13:38:00-08:00"
+researchUpdatedDisplay: "December 20, 2026, at 1:38 PM Pacific Time (PST)"
 title: "AI and Cryptography: The Developing Story"
 seoTitle: "AI and Cryptography: What’s Changing and Why It Matters"
 date: "2026-12-07"
@@ -29,7 +31,6 @@ researchRevision: "faed13fbbbf4418bb0949c8a9e0ff9c311dc8301"
 <p>On December 2, 2026, the U.S. National Security Agency (NSA) called for an immediate acceleration of the transition to post-quantum cryptography in national security systems. Its advisory cited recent disclosures by AI companies alongside the longstanding quantum computing threat. Government agencies, researchers, browser developers and certificate authorities then published assessments and plans. For software engineers and technology leaders, the key questions are what has actually changed, which systems could be affected, and what organizations can do to prepare.</p>
 <p class="origin"><strong>Original NSA announcement — December 2, 2026:</strong> <a href="https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/">NSA advises immediate transition to post-quantum cryptography to protect national security systems</a></p>
 <section id="what-we-know"><h2>What do we know so far?</h2>
-<p class="research-update"><strong>Research last updated:</strong> <time datetime="2026-12-20T13:38:00-08:00">December 20, 2026, at 1:38 PM Pacific Time (PST)</time></p>
 <p>Recent AI-assisted mathematical discoveries are increasing uncertainty about the long-term security of existing cryptography. Public research now claims theoretical advances in elliptic curve cryptography, but practical applicability and independent verification remain unresolved. No publicly demonstrated practical compromise attributable to these advances has been established.</p>
 <p>Governments and technology providers are accelerating migration. Microsoft has moved its target for transitioning critical products and services to hybrid cryptography from 2029 to the end of 2027, while AWS has announced new milestones for post-quantum key exchange and certificate issuance. Programming languages and software libraries are also introducing stronger cryptographic defaults and security controls.</p>
 <p>Certificate trust changes remain one of the most immediate operational concerns. Windows plans affected root trust changes beginning February 23, 2027, while major browsers plan certificate authority restrictions beginning March 15 and Apple has announced broader trust-program changes. Researchers at Texas A&amp;M report that nearly one-quarter of the reachable websites in their selected sample still depend on affected certificate chains. Supporting post-quantum key exchange does not necessarily resolve certificate authentication risks.</p>
