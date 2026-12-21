@@ -1,0 +1,27 @@
+{% if include.position == 'after' %}
+  {% assign panel_heading_id = 'series-footer-heading' %}
+{% else %}
+  {% assign panel_heading_id = 'series-heading' %}
+{% endif %}
+<aside class="series-panel{% if include.position == 'after' %} series-panel--footer{% endif %}" aria-labelledby="{{ panel_heading_id }}">
+  <div class="series-panel__head">
+    <div>
+      <div class="eyebrow">{% if series_type == 'collection' %}Explore the series{% else %}Series{% endif %}</div>
+      <h2 id="{{ panel_heading_id }}">{% if series_url %}<a href="{{ series_url | relative_url }}">{{ page.series }}</a>{% else %}{{ page.series }}{% endif %}</h2>
+    </div>
+    {% unless series_type == 'collection' %}
+      <div class="series-panel__position"><span>Part {{ series_position }} of {{ series_pages.size }}</span></div>
+    {% endunless %}
+  </div>
+  <nav class="series-panel__nav series-panel__nav--footer" aria-label="Series navigation {{ include.position }} article">
+    {% if series_previous %}
+      <a href="{{ series_previous.url | relative_url }}"><span>← Previous {% if series_type == 'collection' %}article{% else %}part{% endif %}</span><strong>{{ series_previous.title }}</strong></a>
+    {% else %}<span aria-hidden="true"></span>{% endif %}
+    {% if series_url %}
+      <a class="series-panel__overview" href="{{ series_url | relative_url }}"><span>Series overview</span><strong>View complete series</strong></a>
+    {% else %}<span aria-hidden="true"></span>{% endif %}
+    {% if series_next %}
+      <a href="{{ series_next.url | relative_url }}"><span>Next {% if series_type == 'collection' %}article{% else %}part{% endif %} →</span><strong>{{ series_next.title }}</strong></a>
+    {% else %}<span aria-hidden="true"></span>{% endif %}
+  </nav>
+</aside>
