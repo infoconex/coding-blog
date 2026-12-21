@@ -54,6 +54,23 @@ jobs:
       - name: Test browser security validation
         run: python -m unittest discover -s scripts -p 'test_browser_security.py' -v
 
+  series-navigation:
+    name: Verify rendered series navigation
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v6
+
+      - name: Build with Jekyll without deployment
+        uses: actions/jekyll-build-pages@v1
+        with:
+          source: ./
+          destination: ./_site
+
+      - name: Verify series header and footer parity
+        run: python3 scripts/validate_series_navigation.py --site-dir _site
+
   security:
     name: Audit Python dependencies and scripts
     runs-on: ubuntu-latest

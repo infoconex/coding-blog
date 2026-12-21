@@ -70,6 +70,9 @@ jobs:
             grep -Fq 'https://coding.infoconex.com/about/' "$redirect_page"
           done
 
+      - name: Verify series header and footer parity
+        run: python3 scripts/validate_series_navigation.py --site-dir _site
+
       - name: Verify generated images, clickable image links, and alt text
         run: python3 scripts/validate_images.py --site-dir _site
 

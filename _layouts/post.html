@@ -43,9 +43,7 @@ layout: default
       {% break %}
     {% endif %}
   {% endfor %}
-  {% if series_type == 'collection' %}
-    {% assign series_pages = series_pages | where_exp: "item", "item.published != false" %}
-  {% endif %}
+  {% assign series_pages = series_pages | where_exp: "item", "item.published != false" %}
   {% assign found_series_current = false %}
   {% for item in series_pages %}
     {% if found_series_current %}
@@ -124,76 +122,24 @@ layout: default
     </aside>
   {% endif %}
 
-  {% if page.series and series_type == 'collection' and series_url %}
-    <aside class="series-panel" aria-labelledby="series-heading">
-      <div class="series-panel__head">
-        <div>
-          <div class="eyebrow">{% if page.seriesRole == 'introduction' %}Series introduction{% else %}Series use case{% endif %}</div>
-          <h2 id="series-heading"><a href="{{ series_url | relative_url }}">{{ page.series }}</a></h2>
-        </div>
-        <div class="series-panel__position">
-          <a href="{{ series_url | relative_url }}">View series</a>
-        </div>
-      </div>
-    </aside>
-  {% elsif page.series and series_pages.size > 1 %}
-    <aside class="series-panel" aria-labelledby="series-heading">
-      <div class="series-panel__head">
-        <div>
-          <div class="eyebrow">Series</div>
-          <h2 id="series-heading">{% if series_url %}<a href="{{ series_url | relative_url }}">{{ page.series }}</a>{% else %}{{ page.series }}{% endif %}</h2>
-        </div>
-        <div class="series-panel__position">
-          <span>Part {{ series_position }} of {{ series_pages.size }}</span>
-          {% if series_url %}<a href="{{ series_url | relative_url }}">View series</a>{% endif %}
-        </div>
-      </div>
-      {% if series_previous or series_next %}
-      <nav class="series-panel__nav" aria-label="Series navigation">
-        {% if series_previous %}
-          <a href="{{ series_previous.url | relative_url }}"><span>← Previous part</span><strong>{{ series_previous.title }}</strong></a>
-        {% else %}<span></span>{% endif %}
-        {% if series_next %}
-          <a href="{{ series_next.url | relative_url }}"><span>Next part →</span><strong>{{ series_next.title }}</strong></a>
-        {% endif %}
-      </nav>
-      {% endif %}
-    </aside>
+  {% assign show_series_panel = false %}
+  {% if page.series %}
+    {% if series_type == 'collection' and series_url %}
+      {% assign show_series_panel = true %}
+    {% elsif series_pages.size > 1 %}
+      {% assign show_series_panel = true %}
+    {% endif %}
+  {% endif %}
+  {% if show_series_panel %}
+    {% include series-navigation.html position="before" %}
   {% endif %}
 
   <div class="post-content" data-article-content{% if article_age >= archive_age %} data-archive-article{% endif %}>
     {{ content }}
   </div>
 
-  {% assign show_series_footer = false %}
-  {% if page.series %}
-    {% if series_type == 'collection' and series_url %}
-      {% assign show_series_footer = true %}
-    {% elsif series_pages.size > 1 %}
-      {% assign show_series_footer = true %}
-    {% endif %}
-  {% endif %}
-  {% if show_series_footer %}
-    <aside class="series-panel series-panel--footer" aria-labelledby="series-footer-heading">
-      <div class="series-panel__head">
-        <div>
-          <div class="eyebrow">{% if series_type == 'collection' %}Explore the series{% else %}Continue the series{% endif %}</div>
-          <h2 id="series-footer-heading">{% if series_url %}<a href="{{ series_url | relative_url }}">{{ page.series }}</a>{% else %}{{ page.series }}{% endif %}</h2>
-        </div>
-        {% unless series_type == 'collection' %}<div class="series-panel__position"><span>Part {{ series_position }} of {{ series_pages.size }}</span></div>{% endunless %}
-      </div>
-      <nav class="series-panel__nav series-panel__nav--footer" aria-label="Series navigation after article">
-        {% if series_previous %}
-          <a href="{{ series_previous.url | relative_url }}"><span>← Previous {% if series_type == 'collection' %}article{% else %}part{% endif %}</span><strong>{{ series_previous.title }}</strong></a>
-        {% else %}<span></span>{% endif %}
-        {% if series_url %}
-          <a class="series-panel__overview" href="{{ series_url | relative_url }}"><span>Series overview</span><strong>View complete series</strong></a>
-        {% endif %}
-        {% if series_next %}
-          <a href="{{ series_next.url | relative_url }}"><span>Next {% if series_type == 'collection' %}article{% else %}part{% endif %} →</span><strong>{{ series_next.title }}</strong></a>
-        {% else %}<span></span>{% endif %}
-      </nav>
-    </aside>
+  {% if show_series_panel %}
+    {% include series-navigation.html position="after" %}
   {% endif %}
 
   {% if related_count > 0 %}
