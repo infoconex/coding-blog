@@ -9,18 +9,18 @@ an article from being published.
 
 from __future__ import annotations
 
-import textwrap
+import subprocess
+import unicodedata
+from html import escape
 from datetime import date, datetime
 from pathlib import Path
 
 import yaml
-from PIL import Image, ImageDraw, ImageFont
 
 ROOT = Path(__file__).resolve().parents[1]
 POSTS = ROOT / "post"
 OUTPUT = ROOT / "assets" / "og"
 CONFIG = ROOT / "_config.yml"
-SIZE = (1200, 630)
 
 PALETTES = {
     "neo-industrial": {
@@ -53,18 +53,6 @@ PALETTES = {
     },
 }
 
-FONT_REGULAR = Path("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf")
-FONT_BOLD = Path("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf")
-FONT_MONO = Path("/usr/share/fonts/truetype/dejavu/DejaVuSansMono-Bold.ttf")
-
-
-def font(path: Path, size: int) -> ImageFont.FreeTypeFont | ImageFont.ImageFont:
-    try:
-        return ImageFont.truetype(str(path), size=size)
-    except OSError:
-        return ImageFont.load_default()
-
-
 def read_front_matter(path: Path) -> dict:
     text = path.read_text(encoding="utf-8")
     if not text.startswith("---"):
@@ -83,59 +71,78 @@ def as_date(value) -> date:
     return datetime.fromisoformat(str(value)).date()
 
 
-def wrap_title(draw: ImageDraw.ImageDraw, title: str, title_font, max_width: int, max_lines: int = 4) -> list[str]:
-    words = title.split()
+def estimated_width(text: str, size: int) -> float:
+    """Estimate bold sans-serif widths for wrapping without a raster library."""
+    def advance(char: str) -> float:
+        if unicodedata.east_asian_width(char) in {"W", "F"}:
+            return 1.0
+        if char in " ilI.,:;!'|":
+            return 0.34
+        if char in "MW@%&":
+            return 0.95
+        return 0.65 if char.isupper() else 0.57
+
+    return sum(advance(char) for char in text) * size
+
+
+def wrap_title(title: str, size: int, max_width: int = 930, max_lines: int = 4) -> list[str]:
     lines: list[str] = []
     current = ""
-    for word in words:
+    words = title.split()
+    for index, word in enumerate(words):
         candidate = f"{current} {word}".strip()
-        width = draw.textbbox((0, 0), candidate, font=title_font)[2]
-        if width <= max_width or not current:
-            current = candidate
-        else:
+        if current and estimated_width(candidate, size) > max_width:
             lines.append(current)
             current = word
-            if len(lines) == max_lines - 1:
-                break
-    if current and len(lines) < max_lines:
-        remaining_index = sum(len(line.split()) for line in lines)
-        remaining = " ".join(words[remaining_index:])
-        candidate = remaining
-        while draw.textbbox((0, 0), candidate, font=title_font)[2] > max_width and len(candidate) > 1:
-            candidate = candidate[:-2].rstrip() + "…"
-        lines.append(candidate)
-    return lines[:max_lines]
+        else:
+            current = candidate
+        while estimated_width(current, size) > max_width and len(current) > 1:
+            current = current[:-2].rstrip("…") + "…"
+        if len(lines) == max_lines - 1 and index < len(words) - 1:
+            while estimated_width(current + "…", size) > max_width and current:
+                current = current[:-1]
+            return lines + [current.rstrip("…") + "…"]
+    return lines + ([current] if current else [])
+
+
+def card_svg(*, title: str, published: date, topic: str, theme: str) -> str:
+    palette = PALETTES.get(theme, PALETTES["neo-industrial"])
+    size = 62 if len(title) < 72 else 54
+    lines = wrap_title(title, size)
+    ticks = "".join(
+        f'<path d="M{x} 552h34" stroke="{palette["surface"]}" stroke-width="2"/>'
+        for x in range(92, 1149, 84)
+    )
+    title_lines = "".join(
+        f'<text x="102" y="{260 + i * (size + 10)}" font-size="{size}" '
+        f'font-weight="bold" fill="{palette["text"]}">{escape(line)}</text>'
+        for i, line in enumerate(lines)
+    )
+    meta = f"{published.strftime('%b %d %Y').upper()}  ·  {topic.upper() if topic else 'ENGINEERING'}"
+    meta = meta[:70]
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+<rect width="1200" height="630" fill="{palette["bg"]}"/>
+<rect x="52" y="52" width="1096" height="526" fill="none" stroke="{palette["surface"]}" stroke-width="3"/>
+<rect x="52" y="52" width="14" height="526" fill="{palette["accent"]}"/>
+{ticks}
+<g font-family="DejaVu Sans Mono, monospace">
+<text x="102" y="119" font-size="30" font-weight="bold" fill="{palette["accent"]}">CODING.</text>
+<text x="102" y="170" font-size="23" fill="{palette["muted"]}">{escape(meta)}</text>
+</g>
+<g font-family="DejaVu Sans, sans-serif">
+{title_lines}
+<text x="102" y="535" font-size="22" fill="{palette["muted"]}">Software engineering, architecture &amp; systems</text>
+</g>
+</svg>'''
 
 
 def render_card(*, title: str, published: date, topic: str, theme: str, output: Path) -> None:
-    palette = PALETTES.get(theme, PALETTES["neo-industrial"])
-    image = Image.new("RGB", SIZE, palette["bg"])
-    draw = ImageDraw.Draw(image)
-
-    # Signature editorial/instrumentation frame.
-    draw.rectangle((52, 52, 1148, 578), outline=palette["surface"], width=3)
-    draw.rectangle((52, 52, 66, 578), fill=palette["accent"])
-    for x in range(92, 1149, 84):
-        draw.line((x, 552, x + 34, 552), fill=palette["surface"], width=2)
-
-    brand_font = font(FONT_MONO, 30)
-    meta_font = font(FONT_MONO, 23)
-    title_font = font(FONT_BOLD, 62 if len(title) < 72 else 54)
-    footer_font = font(FONT_REGULAR, 22)
-
-    draw.text((102, 92), "CODING.", fill=palette["accent"], font=brand_font)
-    meta = f"{published.strftime('%b %d %Y').upper()}  ·  {topic.upper() if topic else 'ENGINEERING'}"
-    draw.text((102, 148), meta, fill=palette["muted"], font=meta_font)
-
-    y = 210
-    lines = wrap_title(draw, title, title_font, max_width=930)
-    for line in lines:
-        draw.text((102, y), line, fill=palette["text"], font=title_font)
-        bbox = draw.textbbox((102, y), line, font=title_font)
-        y = bbox[3] + 10
-
-    draw.text((102, 514), "Software engineering, architecture & systems", fill=palette["muted"], font=footer_font)
-    image.save(output, format="PNG", optimize=True)
+    svg = card_svg(title=title, published=published, topic=topic, theme=theme)
+    subprocess.run(
+        ["rsvg-convert", "--format=png", "--output", str(output)],
+        input=svg.encode("utf-8"),
+        check=True,
+    )
 
 
 def main() -> int:
