@@ -1,13 +1,13 @@
 ---
 layout: post
 hideHeaderDates: true
-researchUpdatedAt: "2026-12-21T10:38:45.075-08:00"
-researchUpdatedDisplay: "December 21, 2026, at 10:38 AM Pacific Time (PST)"
+researchUpdatedAt: "2026-12-22T16:00:30.222-08:00"
+researchUpdatedDisplay: "December 22, 2026, at 4:00 PM Pacific Time (PST)"
 title: "AI and Cryptography: The Developing Story"
 seoTitle: "AI and Cryptography: What’s Changing and Why It Matters"
 date: "2026-12-07"
-updated: "2026-12-21"
-last_modified_at: "2026-12-21"
+updated: "2026-12-22"
+last_modified_at: "2026-12-22"
 slug: "ai-and-cryptography-the-developing-story"
 author: "Jim Scott"
 published: true
@@ -24,7 +24,7 @@ tags:
   - Post-Quantum Cryptography
 image: /post/2026/12/07/ai-and-cryptography-the-developing-story/images/ai-and-cryptography-banner.webp
 stylesheet: /assets/css/ai-cryptography.css
-researchRevision: "2970ffabdcfd5a55329f81f141d7973e922364eb"
+researchRevision: "0a94c3bf8f62de48430c376fea05509153acd2f8"
 ---
 <div class="cryptography-story" markdown="0">
 <p class="research-banner"><img src="/post/2026/12/07/ai-and-cryptography-the-developing-story/images/ai-and-cryptography-banner.webp" alt="AI chip, encryption lock and global network with a timeline of the December 2 NSA advisory, December 5 AI laboratory joint statement, December 6 reporting and ongoing updates." width="1080" height="432" decoding="async"></p>
@@ -36,7 +36,25 @@ researchRevision: "2970ffabdcfd5a55329f81f141d7973e922364eb"
 </section>
 <section id="recent"><h2>Recent developments</h2>
 <p class="note">Beginning December 10, developments are grouped by the date we report them; original publication dates are identified in each new entry.</p>
-<nav aria-label="Jump to timeline date"><p><strong>Jump to December:</strong> <a href="#december-21">21</a> · <a href="#december-20">20</a> · <a href="#december-19">19</a> · <a href="#december-18">18</a> · <a href="#december-17">17</a> · <a href="#december-16">16</a> · <a href="#december-15">15</a> · <a href="#december-14">14</a> · <a href="#december-12">12</a> · <a href="#december-11">11</a> · <a href="#december-10">10</a> · <a href="#december-9">9</a> · <a href="#december-8">8</a> · <a href="#december-7">7</a> · <a href="#december-6">6</a> · <a href="#december-5">5</a> · <a href="#december-4">4</a> · <a href="#december-3">3</a> · <a href="#december-2">2</a></p></nav>
+<nav aria-label="Jump to timeline date"><p><strong>Jump to December:</strong> <a href="#december-22">22</a> · <a href="#december-21">21</a> · <a href="#december-20">20</a> · <a href="#december-19">19</a> · <a href="#december-18">18</a> · <a href="#december-17">17</a> · <a href="#december-16">16</a> · <a href="#december-15">15</a> · <a href="#december-14">14</a> · <a href="#december-12">12</a> · <a href="#december-11">11</a> · <a href="#december-10">10</a> · <a href="#december-9">9</a> · <a href="#december-8">8</a> · <a href="#december-7">7</a> · <a href="#december-6">6</a> · <a href="#december-5">5</a> · <a href="#december-4">4</a> · <a href="#december-3">3</a> · <a href="#december-2">2</a></p></nav>
+<section class="timeline-day" aria-labelledby="december-22">
+<h3 class="day-heading" id="december-22"><span class="calendar-tile" aria-hidden="true"><span class="calendar-month" data-label="DEC"></span><span class="calendar-day" data-label="22"></span></span><span class="calendar-date" data-weekday="Tuesday"><time datetime="2026-12-22">December 22, 2026</time></span></h3>
+<article class="entry" id="cloudflare-jwt-cryptographic-discovery"><div class="entry-heading"><span class="icon-group" aria-hidden="true"><img class="source-icon brand" src="/assets/images/ai-cryptography/icons/cloudflare.svg" alt="Cloudflare" width="36" height="36" decoding="async"></span><div><h4>Cloudflare adds inventory of token-signing algorithms</h4><div class="date">Announcement December 18</div></div></div>
+<p>Cloudflare added JSON Web Token (JWT) discovery to its GraphQL Analytics API, allowing teams to inventory declared issuers and signing algorithms across applications. Discovery samples 1% of requests and reports tokens only from sampled requests receiving successful HTTP 2xx responses. It does not verify signatures or claims, and a successful response does not prove the application authenticated a token.</p>
+<p><strong>Why it matters:</strong> Application teams can identify dependencies on external identity providers and prioritize migration of RSA and ECDSA token signatures separately from TLS. Absence from sampled results does not establish that an algorithm is unused or that migration is complete.</p>
+<p class="source"><a href="https://developers.cloudflare.com/changelog/post/2026-12-18-jwt-discovery/" target="_blank" rel="noopener noreferrer">Cloudflare — JWT discovery announcement</a> · <a href="https://developers.cloudflare.com/ssl/post-quantum-cryptography/jwt-discovery/" target="_blank" rel="noopener noreferrer">Cloudflare — assessment guidance</a></p>
+</article>
+<article class="entry" id="uscc-gao-federal-cryptographic-readiness"><div class="entry-heading"><span class="icon-group" aria-hidden="true"><img class="source-icon brand" src="/assets/images/ai-cryptography/icons/government.svg" alt="U.S. government" width="36" height="36" decoding="async"></span><div><h4>USCC urges faster federal migration as GAO documents readiness gaps</h4><div class="date">USCC brief December 21; GAO report October 6, revised October 14</div></div></div>
+<p>A December 21 staff brief from the U.S.-China Economic and Security Review Commission assesses risks from Chinese data collection, AI and quantum computing and recommends accelerating federal migration. Separately, the Government Accountability Office reported in October that none of 24 selected Chief Financial Officers Act agencies fully addressed all three preparatory practices in its assessment.</p>
+<p><strong>Why it matters:</strong> The GAO findings identify gaps in preparation, including inventories, funding and testing. They concern the selected agencies and the earlier assessment period. The commission's recommendations are advisory, not a new statutory deadline or evidence of a demonstrated cryptographic break.</p>
+<p class="source"><a href="https://www.uscc.gov/research/threats-americas-encrypted-data-china-ai-and-quantum-computing" target="_blank" rel="noopener noreferrer">USCC — staff issue brief</a> · <a href="https://www.gao.gov/products/gao-27-108740" target="_blank" rel="noopener noreferrer">GAO — federal preparedness report</a></p>
+</article>
+<article class="entry" id="openai-cryptography-usage-policy"><div class="entry-heading"><span class="icon-group" aria-hidden="true"><img class="source-icon brand" src="/assets/images/ai-cryptography/icons/openai.svg" alt="OpenAI" width="36" height="36" decoding="async"></span><div><h4>OpenAI updates its policy on AI-assisted cryptographic attacks</h4><div class="date">Policy effective December 17</div></div></div>
+<p>OpenAI's revised usage policy prohibits developing or improving attacks against cryptography widely used in real-world systems, including mathematical work that directly and materially advances such attacks. The restriction does not extend to explaining published work, using cryptography, designing new schemes or mathematical research unrelated to those attacks.</p>
+<p><strong>Why it matters:</strong> Like the earlier Anthropic policy change, this defines boundaries for AI-assisted security research. The written rules do not establish how Astra's technical safeguards behave, constitute a government research ban or demonstrate a practical cryptographic compromise.</p>
+<p class="source"><a href="https://openai.com/policies/usage-policies/" target="_blank" rel="noopener noreferrer">OpenAI — Usage policies</a></p>
+</article>
+</section>
 <section class="timeline-day" aria-labelledby="december-21">
 <h3 class="day-heading" id="december-21"><span class="calendar-tile" aria-hidden="true"><span class="calendar-month" data-label="DEC"></span><span class="calendar-day" data-label="21"></span></span><span class="calendar-date" data-weekday="Monday"><time datetime="2026-12-21">December 21, 2026</time></span></h3>
 <article class="entry" id="okta-identity-post-quantum-readiness"><div class="entry-heading"><span class="icon-group" aria-hidden="true"><img class="source-icon brand" src="/assets/images/ai-cryptography/icons/okta.svg" alt="Okta" width="36" height="36" decoding="async"></span><div><h4>Okta separates identity transport, certificates and token-signing migration</h4><div class="date">Guidance updated December 17</div></div></div>
