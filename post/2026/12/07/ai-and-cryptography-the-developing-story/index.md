@@ -1,13 +1,13 @@
 ---
 layout: post
 hideHeaderDates: true
-researchUpdatedAt: "2026-12-24T20:46:33.000-08:00"
-researchUpdatedDisplay: "December 24, 2026, at 8:46 PM Pacific Time (PST)"
+researchUpdatedAt: "2026-12-25T07:40:00-08:00"
+researchUpdatedDisplay: "December 25, 2026, at 7:40 AM Pacific Time (PST)"
 title: "AI and Cryptography: The Developing Story"
 seoTitle: "AI and Cryptography: What’s Changing and Why It Matters"
 date: "2026-12-07"
-updated: "2026-12-22"
-last_modified_at: "2026-12-22"
+updated: "2026-12-25"
+last_modified_at: "2026-12-25"
 slug: "ai-and-cryptography-the-developing-story"
 author: "Jim Scott"
 published: true
@@ -24,7 +24,7 @@ tags:
   - Post-Quantum Cryptography
 image: /post/2026/12/07/ai-and-cryptography-the-developing-story/images/ai-and-cryptography-banner.webp
 stylesheet: /assets/css/ai-cryptography.css
-researchRevision: "0a94c3bf8f62de48430c376fea05509153acd2f8"
+researchRevision: "33a5df97bd95279dad80cbcf93ea08e82b0c69ca"
 ---
 <div class="cryptography-story" markdown="0">
 <p class="research-banner"><img src="/post/2026/12/07/ai-and-cryptography-the-developing-story/images/ai-and-cryptography-banner.webp" alt="AI chip, encryption lock and global network with a timeline of the December 2 NSA advisory, December 5 AI laboratory joint statement, December 6 reporting and ongoing updates." width="1080" height="432" decoding="async"></p>
@@ -62,6 +62,17 @@ researchRevision: "0a94c3bf8f62de48430c376fea05509153acd2f8"
 </section>
 <section class="timeline-day" aria-labelledby="december-22">
 <h3 class="day-heading" id="december-22"><span class="calendar-tile" aria-hidden="true"><span class="calendar-month" data-label="DEC"></span><span class="calendar-day" data-label="22"></span></span><span class="calendar-date" data-weekday="Tuesday"><time datetime="2026-12-22">December 22, 2026</time></span></h3>
+<article class="entry" id="house-financial-quantum-migration-letter"><div class="entry-heading"><span class="icon-group" aria-hidden="true"><img class="source-icon brand" src="/assets/images/ai-cryptography/icons/government.svg" alt="U.S. government" width="36" height="36" decoding="async"></span><div><h4>House leaders urge faster financial-sector migration</h4><div class="date">Letter December 22</div></div></div>
+<p>Bipartisan House Financial Services Committee leaders urged financial-sector leaders to accelerate the transition to post-quantum cryptography. The letter’s copy list names 48 organizations.</p>
+<p><strong>Why it matters:</strong> The letter adds a financial-sector call for preparation alongside the earlier USCC and GAO findings. It creates no binding deadline and does not establish that recipients have completed migration.</p>
+<p class="source"><a href="https://financialservices.house.gov/uploadedfiles/2026_12_22_house_letter_to_financial_services_leaders.pdf#page=1" target="_blank" rel="noopener noreferrer">House Financial Services Committee — December 22 letter</a></p>
+</article>
+<article class="entry" id="iacr-open-cryptographic-research"><div class="entry-heading"><span class="icon-group" aria-hidden="true"><img class="source-icon" src="/assets/images/ai-cryptography/icons/research.svg" alt="Research" width="36" height="36" decoding="async"></span><div><h4>IACR board calls for open research and broader AI access</h4><div class="date">Statement December 21</div></div></div>
+<p>Gizmodo reports that the International Association for Cryptologic Research board opposed continuing government supervision of independent cryptographic research and called for broader access to advanced AI tools. The report includes a disclosure that the original draft author contributed to the statement before IACR edited it.</p>
+<p><strong>Why it matters:</strong> This is a policy position in the debate over research access. We could not retrieve the official text, so the summary relies on that reporting. It establishes no new legal restriction or practical cryptographic break.</p>
+<p class="source"><a href="https://iacr.org/policy/ai_statement.html" target="_blank" rel="noopener noreferrer">IACR — official statement (unavailable at review)</a> · <a href="https://gizmodo.com/cryptography-group-calls-for-fair-and-non-discriminatory-ai-access-2000855048" target="_blank" rel="noopener noreferrer">Gizmodo — reporting and draft disclosure</a></p>
+</article>
+
 <article class="entry" id="cloudflare-jwt-cryptographic-discovery"><div class="entry-heading"><span class="icon-group" aria-hidden="true"><img class="source-icon brand" src="/assets/images/ai-cryptography/icons/cloudflare.svg" alt="Cloudflare" width="36" height="36" decoding="async"></span><div><h4>Cloudflare adds inventory of token-signing algorithms</h4><div class="date">Announcement December 18</div></div></div>
 <p>Cloudflare added JSON Web Token (JWT) discovery to its GraphQL Analytics API, allowing teams to inventory declared issuers and signing algorithms across applications. Discovery samples 1% of requests and reports tokens only from sampled requests receiving successful HTTP 2xx responses. It does not verify signatures or claims, and a successful response does not prove the application authenticated a token.</p>
 <p><strong>Why it matters:</strong> Application teams can identify dependencies on external identity providers and prioritize migration of RSA and ECDSA token signatures separately from TLS. Absence from sampled results does not establish that an algorithm is unused or that migration is complete.</p>
@@ -179,7 +190,8 @@ researchRevision: "0a94c3bf8f62de48430c376fea05509153acd2f8"
 <article class="entry" id="fraunhofer-december-17-ecc-assessment"><div class="entry-heading"><span class="icon-group" aria-hidden="true"><img class="source-icon brand" src="/assets/images/ai-cryptography/icons/research.svg" alt="Fraunhofer AISEC research" width="36" height="36" decoding="async"></span><div><h4>Fraunhofer reassesses the latest AI-assisted cryptographic discoveries</h4><div class="date">Assessment December 17</div></div></div>
 <p>Fraunhofer AISEC's follow-up assessment indicates that the latest unreviewed elliptic curve cryptography (ECC) research could reduce existing security margins, but the additional computational effort still makes practical attacks infeasible at present in the institute's assessment. This is not independent validation of the proofs.</p>
 <p><strong>Why it matters:</strong> The institute recommends accelerating post-quantum migration and using larger elliptic curves as an interim measure. Engineering teams should distinguish theoretical advances from operational compromise, and retain the ability to replace cryptographic algorithms as evidence evolves.</p>
-<p class="source"><a href="https://www.aisec.fraunhofer.de/en/spotlights/Competence-Center-PQC/developments-in-pqc.html" target="_blank" rel="noopener noreferrer">Fraunhofer AISEC — December 17 assessment</a></p>
+<p><strong>BSI follow-up, reviewed December 22:</strong> Germany’s BSI says the research remains unvalidated and presents no acute threat. If confirmed and further optimized, it could bring both 256-bit and 384-bit curves below the agency’s 120-bit security target. Where a timely direct move to post-quantum cryptography is impracticable, BSI advises moving from 256-bit curves to at least 384-bit curves as a precaution. P-384 remains classical and is vulnerable to a sufficiently capable quantum computer.</p>
+<p class="source"><a href="https://www.aisec.fraunhofer.de/en/spotlights/Competence-Center-PQC/developments-in-pqc.html" target="_blank" rel="noopener noreferrer">Fraunhofer AISEC — December 17 assessment</a> · <a href="https://de.linkedin.com/posts/bsibund_ki-kryptografie-activity-7539650351742902272-aHel" target="_blank" rel="noopener noreferrer">BSI — official public update</a></p>
 </article>
 <article class="entry" id="digicert-merkle-tree-early-access"><div class="entry-heading"><span class="icon-group" aria-hidden="true"><img class="source-icon brand" src="/assets/images/ai-cryptography/icons/digicert.png" alt="DigiCert" width="36" height="36" decoding="async"></span><div><h4>DigiCert opens early access to Merkle Tree Certificates</h4><div class="date">Announcement December 17</div></div></div>
 <p>DigiCert opened a CertCentral program for selected participants to issue and test Merkle Tree Certificates with compatible test software, including specially configured Chrome Canary. The company targets production availability in 2027, subject to the standards and browser-trust process.</p>
