@@ -1,8 +1,8 @@
 ---
 layout: post
 hideHeaderDates: true
-researchUpdatedAt: "2026-12-22T16:00:30.222-08:00"
-researchUpdatedDisplay: "December 22, 2026, at 4:00 PM Pacific Time (PST)"
+researchUpdatedAt: "2026-12-24T20:46:33.000-08:00"
+researchUpdatedDisplay: "December 24, 2026, at 8:46 PM Pacific Time (PST)"
 title: "AI and Cryptography: The Developing Story"
 seoTitle: "AI and Cryptography: What’s Changing and Why It Matters"
 date: "2026-12-07"
@@ -49,11 +49,7 @@ researchRevision: "0a94c3bf8f62de48430c376fea05509153acd2f8"
 <p><strong>Why it matters:</strong> Teams should check the TLS capabilities and configuration of the clients they use. Service-side support alone does not show that every connection negotiated hybrid key exchange.</p>
 <p class="source"><a href="https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-ses-supports-post-quantum-tls/" target="_blank" rel="noopener noreferrer">AWS — Amazon SES hybrid post-quantum TLS</a></p>
 </article>
-<article class="entry" id="go-checksum-transparency-pq-signatures"><div class="entry-heading"><span class="icon-group" aria-hidden="true"><img class="source-icon" src="/assets/images/ai-cryptography/icons/research.svg" alt="Go project" width="36" height="36" decoding="async"></span><div><h4>Go adds post-quantum signatures to its checksum transparency log</h4><div class="date">Project update December 17</div></div></div>
-<p>The Go project says Go 1.26.12, Go 1.27.5 and later releases verify both Ed25519 and ML-DSA-44 signatures on Go Checksum Database transparency-log records when downloading modules. This adds a post-quantum signature to the log’s existing signature checks; it does not mean Go modules generally have post-quantum software-supply-chain signatures.</p>
-<p>Separately, Go’s TLS support for hybrid X25519MLKEM768 key exchange predates this update. TLS key exchange protects session confidentiality; checksum-log signatures authenticate log records. Neither should be described as post-quantum TLS authentication for publicly trusted certificates. The Go project documents configuration, interoperability and client performance considerations.</p>
-<p class="source"><a href="https://go.dev/blog/go-256ecc-pqc" target="_blank" rel="noopener noreferrer">The Go Blog — 256-bit ECC and post-quantum cryptography</a></p>
-</article>
+
 <article class="entry" id="bitgo-custody-roadmap"><div class="entry-heading"><span class="icon-group" aria-hidden="true"><img class="source-icon" src="/assets/images/ai-cryptography/icons/research.svg" alt="BitGo" width="36" height="36" decoding="async"></span><div><h4>BitGo publishes custody and signing milestones</h4><div class="date">Roadmap December 21</div></div></div>
 <p>BitGo reports that more than 87% of bitcoin in its custodial wallets is held at addresses whose public keys remain unexposed onchain, and it targets 100% in Q1 2027. The company says it plans automated migration in Q1 and production readiness for lattice-based and hash-based post-quantum multiparty signing in its HSMs and SDK by Q2. These are BitGo’s measurements and goals. Address exposure is a custody and key-hygiene measure, not a Bitcoin consensus change or a guarantee against a future quantum attack; each network controls when post-quantum signatures can be used onchain.</p>
 <p><strong>Why it matters:</strong> Custodians can reduce exposure and prepare signing infrastructure while blockchain networks develop their own protocol plans. The announced milestones do not change Bitcoin’s consensus rules.</p>
@@ -168,8 +164,9 @@ researchRevision: "0a94c3bf8f62de48430c376fea05509153acd2f8"
 <section class="timeline-day" aria-labelledby="december-17">
 <h3 class="day-heading" id="december-17"><span class="calendar-tile" aria-hidden="true"><span class="calendar-month" data-label="DEC"></span><span class="calendar-day" data-label="17"></span></span><span class="calendar-date" data-weekday="Thursday"><time datetime="2026-12-17">December 17, 2026</time></span></h3>
 <article class="entry" id="go-cryptographic-defaults"><div class="entry-heading"><span class="icon-group" aria-hidden="true"><img class="source-icon brand" src="/assets/images/ai-cryptography/icons/go.svg" alt="Go" width="36" height="36" decoding="async"></span><div><h4>Go introduces stronger cryptographic defaults and security controls</h4><div class="date">Guidance December 17 · Releases December 8</div></div></div>
-<p>The Go project recommends upgrading to Go 1.27.5 or 1.26.12. Recent changes prioritize hybrid post-quantum TLS 1.3 key exchange, strengthen module checksum log verification using Ed25519 and ML-DSA-44 signatures, and introduce opt-in stricter TLS key exchange and authentication policy controls.</p>
-<p>Go also plans restrictions on publicly trusted certificate chains containing P-256 CA keys, with no announced implementation date. Opt-in private trust policies can also restrict subscriber keys and are distinct from the planned public-chain restrictions.</p>
+<p>The Go project recommends upgrading to Go 1.27.5 or 1.26.12. From Go 1.26.12, Go 1.27.5 and Go 1.28, the <code>go</code> command verifies both the existing Ed25519 signature and a new ML-DSA-44 signature on Go Checksum Database transparency-log records when downloading modules. This change adds a post-quantum signature to the log’s checks; it does not mean Go modules generally have post-quantum software-supply-chain signatures.</p>
+<p>Separately, Go’s TLS library has supported hybrid X25519MLKEM768 key exchange since Go 1.24. These TLS key exchanges protect session confidentiality, while checksum-log signatures authenticate log records. Neither provides post-quantum authentication for publicly trusted TLS certificates. Go also documents opt-in stricter TLS key-exchange and authentication policies, with configuration, interoperability and performance considerations.</p>
+<p>Go plans restrictions on publicly trusted certificate chains containing P-256 CA keys, with no announced implementation date. Opt-in private trust policies can also restrict subscriber keys and are distinct from the planned public-chain restrictions.</p>
 <p><strong>Why it matters:</strong> Cryptographic changes are reaching the programming languages and libraries used to build applications. Review toolchains, rebuild and redeploy affected applications, and test compatibility and performance rather than assuming infrastructure upgrades alone provide protection.</p>
 <p class="source"><a href="https://go.dev/blog/go-256ecc-pqc" target="_blank" rel="noopener noreferrer">Go — cryptographic changes and guidance</a></p>
 </article>
