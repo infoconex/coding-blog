@@ -1,13 +1,13 @@
 ---
 layout: post
 hideHeaderDates: true
-researchUpdatedAt: "2026-12-27T00:28:43-08:00"
-researchUpdatedDisplay: "December 27, 2026, at 12:28 AM Pacific Time (PST)"
+researchUpdatedAt: "2026-12-28T09:34:00-08:00"
+researchUpdatedDisplay: "December 28, 2026, at 9:34 AM Pacific Time (PST)"
 title: "AI and Cryptography: The Developing Story"
 seoTitle: "AI and Cryptography: What’s Changing and Why It Matters"
 date: "2026-12-07"
-updated: "2026-12-27"
-last_modified_at: "2026-12-27"
+updated: "2026-12-28"
+last_modified_at: "2026-12-28"
 slug: "ai-and-cryptography-the-developing-story"
 author: "Jim Scott"
 published: true
@@ -24,7 +24,7 @@ tags:
   - Post-Quantum Cryptography
 image: /post/2026/12/07/ai-and-cryptography-the-developing-story/images/ai-and-cryptography-banner.webp
 stylesheet: /assets/css/ai-cryptography.css
-researchRevision: "33a5df97bd95279dad80cbcf93ea08e82b0c69ca"
+researchRevision: "f1d510554cfe015224aa226cc31bfdebb2ef9cc3"
 ---
 <div class="cryptography-story" markdown="0">
 <p class="research-banner"><img src="/post/2026/12/07/ai-and-cryptography-the-developing-story/images/ai-and-cryptography-banner.webp" alt="AI chip, encryption lock and global network with a timeline of the December 2 NSA advisory, December 5 AI laboratory joint statement, December 6 reporting and ongoing updates." width="1080" height="432" decoding="async"></p>
